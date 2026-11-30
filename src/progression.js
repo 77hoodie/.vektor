@@ -1,0 +1,6 @@
+const SAVE_KEY='vektor.campaign.v1';
+export function readCampaign(storage){try{const a=JSON.parse(storage?.getItem(SAVE_KEY)||'{}');return Object.fromEntries(CAMPAIGN.filter(l=>Number.isInteger(a[l.id])&&a[l.id]>=1&&a[l.id]<=3).map(l=>[l.id,a[l.id]]));}catch{return {};}}
+export function stageUnlocked(progress,index){return index===0||!!progress[CAMPAIGN[index-1].id];}
+export function awardStars(hp,max){return hp<=0?0:hp===max?3:hp>=Math.ceil(max/2)?2:1;}
+export function saveStage(storage,progress,id,stars){if(!CAMPAIGN.some(l=>l.id===id)||stars<1||stars>3)return;progress[id]=Math.max(progress[id]||0,stars);try{storage?.setItem(SAVE_KEY,JSON.stringify(progress));}catch{}}
+import {CAMPAIGN} from './campaign.js';

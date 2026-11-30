@@ -1,4 +1,4 @@
-# .vektor — Sprint 04 (v0.4.0)
+# .vektor — Sprint 05 (v0.5.0)
 
 Protótipo acadêmico de tower defense sobre análise de algoritmos. Sem editor de jogos ou backend. Arte da equipe integrada; nomes próprios e história ainda em aberto.
 
@@ -15,7 +15,18 @@ Abra a URL exibida pelo Vite (normalmente `http://localhost:5173`). O modo princ
 
 Também existe `preview.html`: abra diretamente em um navegador de desktop. É um HTML autossuficiente, sem npm e sem conexão. Utiliza Canvas 2D em vez do PlayCanvas, mas executa a mesma lógica do jogo. Pode ser regenerado com `python make-preview.py`. Para testar apenas a versão 2D no Vite, acrescente `?offline` à URL. Se o PlayCanvas falhar ao inicializar, o jogo mostra a indicação da prévia 2D no rodapé.
 
-## Novidades da Sprint 04
+## Novidades da Sprint 05
+
+- Quatro operações, progressão e recordes de estrelas armazenados em `localStorage`. Campanha acessível por Operações; treinamento guiado separado.
+- Três inimigos robóticos e boss de quatro módulos simultâneos. Se o boss escapar, a operação falha. Cada módulo conserva os pré-requisitos e a exclusividade de processamento dos algoritmos.
+- Quatro layouts com decoração industrial de perímetro, sprites inimigos compactos e barras discretas. A HUD aprovada foi preservada.
+- Tutorial exige a operadora e a célula iluminada; implantações extras, retirada e velocidade acelerada bloqueadas. A dispensa explícita exige confirmação. Fora do tutorial, implantações permanecem livres conforme os operadores disponíveis na fase.
+- Marca .v/.vektor incorporada, instrutora removida do menu e URLs de imagens resolvidas a partir da página.
+- 32 testes aprovados. Prévia 2D validada no Chromium; PlayCanvas/build ainda a validar localmente (DNS do npm indisponível no ambiente de desenvolvimento).
+
+**Atualização:** não há novas dependências. Preserve `.git`, `node_modules`, `package-lock.json` e seus áudios; copie os arquivos da Sprint 05 e execute `npm run dev`. Em nova pasta, `npm install` é necessário.
+
+## Novidades da Sprint 04 (histórico)
 
 - Quatro laboratórios (fundamentos, busca linear, binária e merge sort), com exercícios interativos, contagem de comparações, feedback e conclusão salva localmente. A prática encaminha ao treinamento já existente.
 - Menu com o novo fundo, seção de operadoras e acesso direto aos laboratórios. HUD com controles essenciais, cartas na base, inspeção contextual, dados e histórico sob demanda, resultados redesenhados.

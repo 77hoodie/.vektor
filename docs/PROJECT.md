@@ -1,12 +1,12 @@
 # .vektor
-Documento interno de desenvolvimento | Revisão 04 | 30/11/2026
+Documento interno de desenvolvimento | Revisão 05 | 30/11/2026
 
-Jogo v0.4.0 (Sprint 04) • Laboratórios e interface
+Jogo v0.5.0 (Sprint 05) • Campanha, inimigos e treinamento guiado
 
 ## 1. Proposta e escopo
 .vektor (nome definido pela equipe) é um tower defense educacional sobre análise de algoritmos. O jogador posiciona operadores em um mapa quadriculado para impedir que vetores de dados cheguem à saída antes de terem suas consultas respondidas. A eficiência dos algoritmos interfere no tempo disponível para resolver cada vetor.
 
-A referência visual é Arknights: mapa tático, personagens em estilo anime, chibis durante o combate e interface com cartões de operadores. A intenção é desenvolver uma identidade própria, sem reproduzir personagens, história ou recursos gráficos do jogo de referência. A ambientação ainda não foi decidida.
+A referência visual é Arknights: mapa tático, personagens em estilo anime, chibis durante o combate e interface com cartões de operadores. A intenção é desenvolver uma identidade própria, sem reproduzir personagens, história ou recursos gráficos do jogo de referência. A primeira região usa uma instalação industrial de testes; a história e o universo continuam em aberto.
 
 **Contexto acadêmico.** A atividade de Análise e Projeto de Algoritmos vale 2,0 pontos e admite equipes de até quatro alunos. O jogo deve integrar o conteúdo às regras, ter desafios progressivos, feedback e uma versão demonstrável. A entrega acadêmica exige código-fonte ou link e instruções de execução. Este documento é exclusivamente para organização interna; não é o material de entrega.
 
@@ -163,16 +163,45 @@ A contagem nos exercícios de busca e intercalação coincide com os algoritmos 
 24/24 testes Node aprovados, incluindo a vitória nas quatro ondas sem perdas, equivalência entre exercícios e algoritmos, custo amortizado, registro de conclusão e presença dos novos arquivos de arte. O fluxo dos quatro laboratórios, respostas incorretas, conclusão, operadoras, implantação, início de onda, consulta de dados e retorno ao menu foi testado na prévia 2D em Chromium. O navegador bloqueou navegação direta e os testes carregaram o conteúdo HTML com armazenamento local simulado. A engine e o build Vite precisam ser validados na máquina da equipe; dependências não instaladas neste ambiente. Não houve alteração nas dependências npm.
 
 ### Próximas sprints
-Sprint 05: campanha com progressão de fases, mapas, cenário, inimigos robóticos e boss. Sprint 06: novas operadoras e laboratórios, balanceamento, narrativa e polimento. Não implementados nesta revisão. A história, os nomes próprios e as artes dos inimigos continuam em aberto.
+O escopo da Sprint 05 foi implementado conforme a seção seguinte. Sprint 06: novas operadoras e laboratórios, balanceamento, narrativa e polimento. História e nomes próprios continuam em aberto.
 
-## 8. Pendências e registro de decisões
+## 8. Sprint 05 — campanha, inimigos e treinamento
+A campanha Anexo de testes tem quatro operações, cada uma com duas ondas e configuração própria. O treinamento de quatro ondas da primeira versão permanece disponível. O jogador pode acessar laboratórios separadamente e abrir Operações para iniciar fases desbloqueadas. A opção Começar/Continuar abre o treinamento no primeiro acesso e, após concluí-lo ou dispensá-lo, a primeira operação ainda não concluída.
+
+| Fase | Conteúdo | Operadoras disponíveis |
+|---|---|---|
+| 01–01 Recepção | Drones leves; vetores pequenos | Linear |
+| 01–02 Distribuição | Dados ordenados e mistos | Linear, Binary |
+| 01–03 Triagem | Cargas desordenadas e muitas consultas | As três |
+| 01–04 Carga pesada | Horda mista seguida do boss modular | As três |
+
+A vitória desbloqueia a próxima fase. Uma estrela por vitória, duas com pelo menos metade da integridade e três sem perdas; só a melhor avaliação é salva. O armazenamento `vektor.campaign.v1` é separado das preferências e do progresso dos laboratórios anteriores. Não há bloqueio obrigatório por laboratório, mas a tela de operações oferece acesso direto às atividades relacionadas.
+
+### Inimigos e boss
+Os quatro PNGs da equipe foram recortados por transparência e normalizados em 512 × 512 px com origem nos pés/base. Escalas dos planos: drone leve 0,77 célula, drone de rota 0,82, carregador 0,85 e boss 1,16. Operadoras: 1,65. As imagens de marca `.v` e `.vektor` foram incorporadas ao menu e favicon. Os drones flutuam suavemente; todos acompanham a orientação do trajeto. A prévia desenha os inimigos antes das operadoras, para preservar a legibilidade dos chibis. Em 3D, os sprites usam recorte alfa e escrita de profundidade; o resultado visual precisa ser validado na engine real. Barras comuns ficam junto ao chão, e a barra do boss fica no topo da batalha.
+
+O boss é um único inimigo físico que transporta quatro módulos com dados próprios. Cada módulo tem uma fila de consultas e bloqueio independente. Várias operadoras podem trabalhar simultaneamente em módulos distintos. A busca linear atende qualquer módulo, a binária atende módulos ordenados e merge sort prepara os desordenados. O boss só desaparece quando todas as consultas de todos os módulos terminam. Se alcançar a saída, a fase é perdida. A inspeção lista os quatro módulos e o progresso, e a barra agrega consultas pendentes. A neutralização do boss conta uma única unidade e concede 8 PE.
+
+### Tutorial restrito
+Apenas em Treinamento guiado, o jogador deve usar a operadora prescrita e a célula iluminada antes de iniciar cada onda. A sequência é: Linear em (2,2), Binary em (6,2), Merge em (2,4) e Binary em (9,3), coordenadas de código começando em zero. O início de onda, implantações adicionais, retirada e velocidade acelerada ficam bloqueados enquanto não são permitidos. A primeira inspeção continua obrigatória; pular uma cena não libera as restrições. Sair do tutorial exige confirmação e transforma a partida em prática livre. A campanha não tem restrições de tutorial; as classes disponíveis dependem da fase.
+
+### Cenário e correções
+Os quatro layouts reaproveitam o kit industrial com piso modular, marcas de direção, terminais, caixas, tubulações e portões baixos. Objetos decorativos permanecem em células bloqueadas. A instrutora saiu do menu e permanece nas atividades e falas. A resolução dos caminhos de imagem agora usa a URL base da página, evitando que o CSS procure fundos relativamente a `src/`. A prévia confirmou os fundos; a versão Vite precisa de confirmação local.
+
+### Arquitetura e validação
+- `campaign.js`: layouts, ondas, classes liberadas e parâmetros por fase; `progression.js`: desbloqueio e persistência; `enemies.js`: categorias, métricas agregadas e escalas; `environment.js`: decoração de perímetro.
+- `game.js`: cenário configurável e alvos independentes do boss. `tutorial.js`: permissões por etapa. `main.js`: tela Operações, resultados, navegação e restrições de entrada.
+- 32/32 testes Node aprovados: os 24 anteriores mais oito testes sobre tutorial, layouts, boss, campanha, progressão e limites de escala. As quatro operações e o treinamento foram vencidos sem perdas em simulação. Na prévia 2D, conferidos marca, fundos, bloqueio de implantações, inspeção, combate, vitória e desbloqueio da fase seguinte; visualização do boss com módulos parcialmente resolvidos. Navegação direta bloqueada no Chromium do ambiente, por isso a interface foi carregada por HTML e armazenamento simulado.
+- `npm install` falhou neste ambiente por DNS (`EAI_AGAIN`). Não foi possível executar PlayCanvas nem o build Vite. Validar em 3D a profundidade, transparência, seleção, disposição dos sprites e o novo cenário. Nenhuma dependência npm foi alterada.
+
+## 9. Pendências e registro de decisões
 | Situação | Decisão ou pendência |
 |---|---|
 | Definido | Nome .vektor; tower defense educacional; PlayCanvas standalone; cenário 2.5D |
-| Implementado | Sprints 01–04: fase, algoritmos, tutorial, áudio opcional, arte, laboratórios e nova interface |
+| Implementado | Sprints 01–05: treinamento, algoritmos, áudio opcional, arte, laboratórios, campanha e boss |
 | Confirmado | Sprint 02 testada e commitada pela equipe; 19/19 testes v0.3.0 e fluxo 2D no Chromium |
-| A validar | Renderizador 3D v0.4.0, build Vite, áudio real e balanceamento |
-| A decidir | Universo, história, nomes próprios, inimigos, cenário, músicas e quantidade de fases |
+| A validar | Renderizador 3D v0.5.0, build Vite, áudio real, escala/oclusão e balanceamento |
+| A decidir | Universo, história, nomes próprios, músicas, novas operadoras e próximos setores |
 
 ### Validação da Sprint 03
 Os 19 testes automatizados passaram, incluindo a simulação das quatro ondas sem perdas e os novos testes de arte. Os arquivos JavaScript passaram na verificação sintática. Menu, troca de retrato por Enter, implantação, inspeção, combate e retorno ao menu foram testados na prévia 2D no Chromium. A integração 3D não pôde ser executada aqui porque o registro npm não respondeu; verificar escala, orientação, transparência e seleção dos chibis na máquina da equipe. As artes de inimigos, texturas, áudio real e história continuam pendentes.
@@ -185,3 +214,5 @@ Os 19 testes automatizados passaram, incluindo a simulação das quatro ondas se
 - Rev. 03 (30/11/2026): nome .vektor e integração das ilustrações fornecidas pela equipe. Regras e dependências preservadas.
 
 - Rev. 04 (30/11/2026): quatro laboratórios, registro de conclusão, nova interface, retratos das operadoras, fundos e efeitos. Campanha, inimigos e mapas novos ficam para a próxima sprint.
+
+- Rev. 05 (30/11/2026): campanha com quatro operações, boss modular, inimigos e marca fornecidos pela equipe, cenário industrial, correção de fundos e treinamento restrito.

@@ -1,6 +1,6 @@
 // One manifest for the HTML UI, the PlayCanvas planes and the offline preview.
 export const CHARACTER_ROOT='./assets/characters/';
-export function art(path){return typeof EMBEDDED_ART!=='undefined'&&EMBEDDED_ART[path] ? EMBEDDED_ART[path] : CHARACTER_ROOT+path;}
+export function art(path){return typeof EMBEDDED_ART!=='undefined'&&EMBEDDED_ART[path] ? EMBEDDED_ART[path] : (typeof document!=='undefined'?new URL(CHARACTER_ROOT+path,document.baseURI).href:CHARACTER_ROOT+path);}
 export const SPRITE_SIZE=1.65;
 export const FOOT_Y=480/512;
 export function spritePose(op,clock){

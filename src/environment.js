@@ -1,0 +1,2 @@
+// Decorations stay on blocked perimeter tiles and never enter a route or deployment cell.
+export function environmentProps(path){const occupied=new Set(path.map(([x,z])=>`${x},${z}`));const props=[];for(let x=1;x<11;x++){if(x%3===0&&!occupied.has(`${x},0`))props.push({x,z:0,kind:'console'});else if(x%3===1&&!occupied.has(`${x},0`))props.push({x,z:0,kind:'crate'});if(x%4===1&&!occupied.has(`${x},6`))props.push({x,z:6,kind:'pipe'});}return props;}

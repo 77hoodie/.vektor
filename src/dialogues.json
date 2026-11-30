@@ -10,7 +10,7 @@
       {
         "speaker": "Instrutora",
         "expression": "explaining",
-        "text": "Selecione Busca linear e implante perto do caminho. Cada torre tem alcance e custo em PE."
+        "text": "Selecione Busca linear e implante na célula iluminada. Por enquanto, só essa implantação está liberada."
       }
     ]
   },
@@ -40,7 +40,7 @@
       {
         "speaker": "Instrutora",
         "expression": "neutral",
-        "text": "Uma consulta termina mesmo quando a chave não existe. A barra verde mostra quantas consultas ainda faltam; a barra da torre mostra a tarefa atual."
+        "text": "Uma consulta termina mesmo quando a chave não existe. A barra do inimigo indica quantas consultas faltam. Clique em uma operadora para consultar o trabalho dela."
       }
     ]
   },
@@ -50,7 +50,7 @@
       {
         "speaker": "Instrutora",
         "expression": "explaining",
-        "text": "Os vetores da segunda onda já estão ordenados. Implante uma busca binária perto do caminho e compare o número de operações."
+        "text": "Os próximos vetores já estão ordenados. Coloque a Busca binária na célula iluminada e inicie a onda."
       }
     ]
   },
@@ -60,7 +60,7 @@
       {
         "speaker": "Instrutora",
         "expression": "explaining",
-        "text": "Agora os dados chegam desordenados e têm muitas consultas. Experimente Merge sort antes de uma busca binária. Se faltar PE, retire um operador que não vai usar."
+        "text": "Agora os dados chegam desordenados e têm muitas consultas. Coloque Merge sort na célula iluminada, antes da busca binária."
       }
     ]
   },
@@ -70,7 +70,7 @@
       {
         "speaker": "Instrutora",
         "expression": "serious",
-        "text": "Na última onda chegam vetores diferentes. Ordenar para responder uma única consulta pode custar mais do que buscar diretamente."
+        "text": "A última onda mistura cargas diferentes. Coloque mais uma Busca binária na célula iluminada. Observe como as três habilidades se complementam."
       }
     ]
   },
