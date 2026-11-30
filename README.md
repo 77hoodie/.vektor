@@ -1,6 +1,6 @@
-# Code Defender — Sprint 02 (v0.2.0)
+# .vektor — Sprint 03 (v0.3.0)
 
-Protótipo acadêmico de tower defense sobre análise de algoritmos. Sem editor de jogos, backend, arte externa ou personagens definitivos.
+Protótipo acadêmico de tower defense sobre análise de algoritmos. Sem editor de jogos ou backend. Arte da equipe integrada; nomes próprios e história ainda em aberto.
 
 ## Executar
 
@@ -15,7 +15,18 @@ Abra a URL exibida pelo Vite (normalmente `http://localhost:5173`). O modo princ
 
 Também existe `preview.html`: abra diretamente em um navegador de desktop. É um HTML autossuficiente, sem npm e sem conexão. Utiliza Canvas 2D em vez do PlayCanvas, mas executa a mesma lógica do jogo. Pode ser regenerado com `python make-preview.py`. Para testar apenas a versão 2D no Vite, acrescente `?offline` à URL. Se o PlayCanvas falhar ao inicializar, o jogo mostra a indicação da prévia 2D no cabeçalho.
 
-## Novidades da Sprint 02
+## Novidades da Sprint 03
+
+- Nome público `.vektor`, menu com a instrutora e cartões ilustrados.
+- Seis poses chibi em PNG RGBA de 512 × 512, cinco expressões separadas, retratos e ícones.
+- Planos texturizados orientados à câmera no PlayCanvas, com âncora nos pés, base/sombra, espelhamento e alternância de poses ligada à simulação. Se uma textura não carregar, a primitiva original permanece disponível.
+- A prévia 2D incorpora as imagens no HTML e utiliza as mesmas regras.
+- `src/art.js` centraliza caminhos, poses e orientação. `tools/prepare-art.py` permite repetir o tratamento do ZIP original com Pillow (opcional, apenas para preparação de arte).
+- Nenhuma mudança nos algoritmos, ondas, alcance, custo ou dependências.
+
+**Atualização da Sprint 02:** copie os arquivos desta versão por cima do checkout existente, preservando `.git`, `node_modules`, `package-lock.json` e seus arquivos de áudio. Execute `npm run dev`. Não é necessário reinstalar se as dependências anteriores estiverem intactas. A versão do pacote passou para 0.3.0, mas as dependências e o identificador npm foram mantidos. Em uma pasta nova sem `node_modules`, execute `npm install`.
+
+## Funcionalidades da Sprint 02 mantidas
 
 - Menu principal, treinamento, configurações, créditos e retorno ao menu com confirmação.
 - Tutorial na primeira partida, reativável em Treinamento. A instrutora orienta implantação, inspeção e escolhas de algoritmos. A inspeção pausa a simulação até clicar no vetor ou pular o tutorial.
@@ -53,7 +64,8 @@ As ondas trabalham, em sequência, com dados pequenos, dados já ordenados, reut
 | `src/renderer3d.js` | Entidades, materiais, câmera ortográfica e seleção PlayCanvas |
 | `src/renderer2d.js` | Renderizador alternativo para testes offline |
 | `src/main.js` | Interface, entrada do jogador e loop de simulação |
-| `src/style.css` | Interface provisória |
+| `src/style.css` | Interface, retratos e menu |
+| `src/art.js` | Caminhos de imagens, poses e orientação |
 | `src/dialogue.js` / `dialogues.json` | Controlador de cenas e falas, incluindo metadados de expressão |
 | `src/tutorial.js` | Estados e eventos do tutorial |
 | `src/preferences.js` | Preferências locais |
@@ -61,7 +73,7 @@ As ondas trabalham, em sequência, com dados pequenos, dados já ordenados, reut
 | `tests/` | Testes automatizados, sem dependências externas |
 | `docs/PROJECT.md` | Documento interno atualizado |
 
-JavaScript modular foi escolhido para manter a lógica executável diretamente no Node e no HTML offline. Pode ser migrado para TypeScript após o primeiro teste da equipe. A renderização está separada justamente para trocar primitivas por sprites e modelos futuramente.
+JavaScript modular foi escolhido para manter a lógica executável diretamente no Node e no HTML offline. Pode ser migrado para TypeScript após o primeiro teste da equipe. A renderização continua separada da lógica, agora com chibis e fallback em primitivas.
 
 ## Áudio
 
@@ -73,10 +85,10 @@ Coloque os arquivos em `public/assets/audio/music/` e `public/assets/audio/sfx/`
 npm test
 ```
 
-15/15 testes aprovados: os sete da Sprint 01 e oito novos testes de estados, comparações, distribuição, interrupção, diálogo, tutorial e preferências. A simulação completa das quatro ondas continua vencível sem perdas. O fluxo de interface da prévia 2D foi exercitado no Chromium: menu, configurações, Enter, implantação, inspeção, combate, pausa, histórico e retorno ao menu. A política do navegador deste ambiente bloqueou navegação direta para arquivos locais; a prévia foi carregada pelo conteúdo HTML para o teste.
+19/19 testes aprovados: os 15 anteriores e quatro testes de arquivos de arte, estados de pose, orientação e retratos. A simulação completa das quatro ondas continua vencível sem perdas. O fluxo atualizado da prévia 2D foi exercitado no Chromium: menu, retrato de diálogo, Enter, implantação, inspeção, combate, pausa e retorno ao menu. A política do navegador deste ambiente bloqueou navegação direta para arquivos locais; a prévia foi carregada pelo conteúdo HTML para o teste.
 
-A equipe confirmou PlayCanvas funcional na Sprint 01. Nesta sprint, o cache npm não contém a dependência e a instalação offline não foi possível; a inicialização do 3D atualizado e o build Vite ainda precisam ser testados localmente. Os arquivos JavaScript foram verificados sintaticamente. Não foram fornecidas músicas e efeitos, então a reprodução dos recursos reais fica para o teste da equipe.
+A equipe confirmou o funcionamento do PlayCanvas e fez commit da Sprint 02. Nesta sprint, o cache npm não contém a dependência e a consulta ao registro falhou por DNS; a inicialização do 3D atualizado e o build Vite ainda precisam ser testados localmente. Os arquivos JavaScript foram verificados sintaticamente. Não foram fornecidas músicas e efeitos, então a reprodução dos recursos reais fica para o teste da equipe.
 
-A Sprint 03 fica reservada à arte, retratos, expressões, chibis, integração de sprites, animações e identidade visual. Nenhum asset de anime ou chibi foi gerado ou incorporado nesta versão. História e nomes definitivos continuam em aberto.
+A Sprint 03 utiliza as 12 ilustrações fornecidas pela equipe, convertidas em 19 arquivos PNG de trabalho. Inimigos e cenário ainda são provisórios. História, nomes próprios, fundos ilustrados e áudio real ficam para revisões futuras.
 
 Referência de API: https://developer.playcanvas.com/user-manual/engine/standalone/

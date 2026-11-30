@@ -1,10 +1,10 @@
-# Code Defender
-Documento interno de desenvolvimento | Revisão 02 | 30/11/2026
+# .vektor
+Documento interno de desenvolvimento | Revisão 03 | 30/11/2026
 
-Jogo v0.2.0 (Sprint 02) • Sprint 03 reservada à arte
+Jogo v0.3.0 (Sprint 03) • Integração de arte
 
 ## 1. Proposta e escopo
-Code Defender (nome provisório) é um tower defense educacional sobre análise de algoritmos. O jogador posiciona operadores em um mapa quadriculado para impedir que vetores de dados cheguem à saída antes de terem suas consultas respondidas. A eficiência dos algoritmos interfere no tempo disponível para resolver cada vetor.
+.vektor (nome definido pela equipe) é um tower defense educacional sobre análise de algoritmos. O jogador posiciona operadores em um mapa quadriculado para impedir que vetores de dados cheguem à saída antes de terem suas consultas respondidas. A eficiência dos algoritmos interfere no tempo disponível para resolver cada vetor.
 
 A referência visual é Arknights: mapa tático, personagens em estilo anime, chibis durante o combate e interface com cartões de operadores. A intenção é desenvolver uma identidade própria, sem reproduzir personagens, história ou recursos gráficos do jogo de referência. A ambientação ainda não foi decidida.
 
@@ -17,9 +17,9 @@ A referência visual é Arknights: mapa tático, personagens em estilo anime, ch
 - Tomar decisões sobre recursos, alcance e distribuição de operadores.
 
 ### Limites do projeto
-Uma fase funcional, três operadores, quatro ondas e uma instrução inicial formam o escopo prioritário. Menu, diálogos, tutorial e suporte a áudio foram incorporados na Sprint 02. Os sprites ficam para a Sprint 03. Não há necessidade de backend, contas, inventário, gacha, multiplayer, física complexa ou editor visual de jogos. A quantidade final de fases e personagens será decidida depois dos testes.
+Uma fase funcional, três operadores, quatro ondas e uma instrução inicial formam o escopo prioritário. Menu, diálogos, tutorial e suporte a áudio foram incorporados na Sprint 02. Os sprites foram integrados na Sprint 03. Não há necessidade de backend, contas, inventário, gacha, multiplayer, física complexa ou editor visual de jogos. A quantidade final de fases e personagens será decidida depois dos testes.
 
-## 2. Regras atuais (v0.2.0)
+## 2. Regras atuais (v0.3.0; sem alterações de balanceamento)
 O mapa possui 12 × 7 células, uma rota fixa e espaços de implantação. A partida inicia com 22 pontos de implantação (PE) e 5 pontos de integridade. O limite é de seis operadores. O jogador pode implantar ou retirar operadores durante a preparação ou a onda; a retirada devolve metade do custo, arredondada para baixo.
 
 Os PE aumentam em 1 a cada 2,5 segundos de simulação durante a onda, em 2 por vetor resolvido e em 6 ao concluir uma onda que não seja a última. Cada vetor que chega à saída reduz a integridade em 1. A vitória ocorre ao concluir as quatro ondas com integridade positiva; a derrota ocorre ao chegar a zero.
@@ -117,7 +117,7 @@ Menu com Iniciar partida, Treinamento, Configurações e Créditos. Retorno e re
 
 O treinamento orienta a implantação, pausa a primeira onda para a inspeção de um vetor e apresenta buscas binárias e ordenação nas ondas seguintes. Pode ser repetido pelo menu ou pulado. Dicas contextuais não bloqueiam a partida, têm intervalo mínimo e aparecem uma vez por tipo de situação.
 
-Falas provisórias em `src/dialogues.json` usam identificador, personagem, expressão, texto e opção de pausar. Enter completa a digitação e avança; há botão de pular e histórico com diálogos e dicas. Expressões são apenas metadados até a Sprint 03.
+Falas provisórias em `src/dialogues.json` usam identificador, personagem, expressão, texto e opção de pausar. Enter completa a digitação e avança; há botão de pular e histórico com diálogos e dicas. A Sprint 03 associa as expressões a retratos PNG.
 
 ### Áudio
 `src/audio.js` usa HTMLAudioElement para música e efeitos em ambos os renderizadores. Música em loop, transições de volume, volumes separados e início após interação do usuário. A reprodução com arquivos reais ainda precisa ser testada. Nenhuma faixa foi incluída.
@@ -126,15 +126,16 @@ Caminhos: `public/assets/audio/music/` (menu.ogg, tutorial.ogg, battle.ogg, resu
 
 ---
 ## 6. Sprint 03 — arte e personagens
-Por decisão da equipe, nenhuma arte de anime ou chibi entra na Sprint 02. A intenção para a Sprint 03 é manter o cenário 3D e usar personagens 2D em sprites verticais orientados à câmera, com origem nos pés e sombra separada. A ilustração em maior resolução será usada nos diálogos e no menu. Os chibis substituem as primitivas dos operadores quando o visual estiver aprovado.
+A equipe definiu o nome **.vektor**, com ponto inicial, e forneceu 12 PNGs de referência: três da instrutora e três de cada operadora. Foram produzidos 19 arquivos de trabalho, preservando o ZIP original sem alterações. As personagens têm as mesmas habilidades da Sprint 02.
 
-### Processo de produção proposto
-- Definir a aparência, as roupas e as silhuetas dos personagens em equipe. Começar por uma ficha de referência da instrutora.
-- Produzir o retrato principal e as expressões a partir da mesma referência; gerar o chibi a partir do design aprovado, preservando características e acessórios.
-- Tratar transparência, recortes, escala e alinhamento dos pés no Krita ou GIMP. Revisar imagens geradas antes de incorporá-las.
-- Inicialmente usar sprite estático com pequenas animações procedurais de espera e processamento. Evoluir para poses alternativas ou sprite sheets com `SpriteComponent`, `TextureAtlas` e `SpriteAnimationClip` quando necessário.
+- Instrutora: ilustração de corpo inteiro no menu, retrato na abertura do tutorial e cinco expressões individuais nos diálogos e nas dicas (neutral, explaining, serious, concerned, pleased).
+- Operadoras: ilustrações no painel de inspeção, ícones nos cartões e chibis de espera e ataque. Seis poses RGBA em telas de 512 × 512 px, com âncora nos pés, proporção preservada e ajustes de escala individuais.
+- PlayCanvas: planos texturizados voltados à câmera, base de implantação, transparência, espelhamento conforme a posição do alvo e fallback para a primitiva quando não há textura. A busca linear e a binária alternam as poses durante o processamento; merge sort conserva a pose de ataque enquanto ordena. As animações usam o relógio da simulação, sem alterar comparações ou dano.
+- Prévia Canvas 2D: os mesmos sprites e retratos, incorporados diretamente no HTML offline.
 
-Estimativa provisória: até 21 recursos para três operadores e uma instrutora, incluindo retratos, expressões, chibis, poses de ataque, inimigos e fundo de menu. Testar um personagem antes de produzir os demais.
+Arquivos em `public/assets/characters/{instructor,linear,binary,merge}/`. O módulo `src/art.js` centraliza caminhos, expressões, orientação e poses. `tools/prepare-art.py` processa o ZIP de origem com Pillow (opcional; não é dependência do jogo). `make-preview.py` incorpora os PNGs na prévia.
+
+Dependências npm inalteradas. Para atualizar a Sprint 02, preserve `.git`, `node_modules`, `package-lock.json` e os áudios próprios; copie os arquivos da nova versão e execute `npm run dev`. Em pasta nova, sem dependências, rode `npm install`.
 
 ### Direção artística e redação
 A ambientação segue em aberto: pesquisa industrial, logística, computação retrô ou instalação universitária. Operadores podem ter nomes próprios e habilidades técnicas. Evitar nomes artificiais, distopias genéricas, frases promocionais e diálogos redundantes. A equipe decide história, nomes e arte.
@@ -142,16 +143,18 @@ A ambientação segue em aberto: pesquisa industrial, logística, computação r
 ## 7. Pendências e registro de decisões
 | Situação | Decisão ou pendência |
 |---|---|
-| Definido | Tower defense educacional; PlayCanvas standalone; cenário 2.5D como direção visual |
-| Implementado | Sprints 01 e 02: fase, algoritmos, feedback, menu, tutorial, diálogos e infraestrutura de áudio |
-| Confirmado | 3D v0.1.0 pela equipe; 15/15 testes v0.2.0 e fluxo 2D no Chromium |
-| A validar | Build e controles em 3D v0.2.0, áudio real, ritmo e estratégia das ondas |
-| A decidir | Nome final, universo, história, personagens, arte, músicas, quantidade de fases e divisão das tarefas |
+| Definido | Nome .vektor; tower defense educacional; PlayCanvas standalone; cenário 2.5D |
+| Implementado | Sprints 01–03: fase, algoritmos, feedback, menu, tutorial, áudio opcional e integração de arte |
+| Confirmado | Sprint 02 testada e commitada pela equipe; 19/19 testes v0.3.0 e fluxo 2D no Chromium |
+| A validar | Billboards, build e controles em 3D v0.3.0; áudio real; ritmo e estratégia das ondas |
+| A decidir | Universo, história, nomes próprios, inimigos, cenário, músicas e quantidade de fases |
 
-### Critérios para encerrar a Sprint 02
-Menu, orientação, diálogos, estados e lógica foram testados em 2D ou em testes automatizados. Ainda falta validar a renderização PlayCanvas v0.2.0, o build, uma partida manual completa em 3D e o áudio com arquivos fornecidos pela equipe. Só depois dessa conferência a sprint pode ser considerada encerrada.
+### Validação da Sprint 03
+Os 19 testes automatizados passaram, incluindo a simulação das quatro ondas sem perdas e os novos testes de arte. Os arquivos JavaScript passaram na verificação sintática. Menu, troca de retrato por Enter, implantação, inspeção, combate e retorno ao menu foram testados na prévia 2D no Chromium. A integração 3D não pôde ser executada aqui porque o registro npm não respondeu; verificar escala, orientação, transparência e seleção dos chibis na máquina da equipe. As artes de inimigos, texturas, áudio real e história continuam pendentes.
 
 ### Histórico do documento
 - Rev. 01 (30/11/2026): consolidação da Sprint 01 e planejamento da Sprint 02, com base no enunciado, código e discussões da equipe.
 
 - Rev. 02 (30/11/2026): implementação da Sprint 02 com menu, tutorial, diálogos, áudio opcional e feedback de combate. Arte, personagens e integração de sprites adiados para a Sprint 03.
+
+- Rev. 03 (30/11/2026): nome .vektor e integração das ilustrações fornecidas pela equipe. Regras e dependências preservadas.

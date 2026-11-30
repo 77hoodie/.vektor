@@ -1,12 +1,14 @@
 # Gera um único HTML offline com a mesma lógica, interface e renderer2d.
 from pathlib import Path
-import re
+import re, base64, json
 root=Path(__file__).parent
 src=root/'src'
 html=(root/'index.html').read_text()
 html=html.replace('<link rel="stylesheet" href="./src/style.css">','<style>'+ (src/'style.css').read_text()+'</style>')
-parts=['const scenes = '+(src/'dialogues.json').read_text()+';']
-for name in ['algorithms.js','level.js','game.js','renderer2d.js','dialogue.js','tutorial.js','audio.js','preferences.js','main.js']:
+artroot=root/'public/assets/characters'
+embedded={p.relative_to(artroot).as_posix():'data:image/png;base64,'+base64.b64encode(p.read_bytes()).decode() for p in artroot.rglob('*.png')}
+parts=['const EMBEDDED_ART = '+json.dumps(embedded)+';', 'const scenes = '+(src/'dialogues.json').read_text()+';']
+for name in ['algorithms.js','level.js','game.js','art.js','renderer2d.js','dialogue.js','tutorial.js','audio.js','preferences.js','main.js']:
     code=(src/name).read_text()
     code=re.sub(r'^import .*?;\s*$', '', code, flags=re.M)
     code=re.sub(r'^export ', '', code, flags=re.M)
