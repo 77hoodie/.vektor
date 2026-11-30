@@ -1,7 +1,7 @@
 # .vektor
-Documento interno de desenvolvimento | Revisão 03 | 30/11/2026
+Documento interno de desenvolvimento | Revisão 04 | 30/11/2026
 
-Jogo v0.3.0 (Sprint 03) • Integração de arte
+Jogo v0.4.0 (Sprint 04) • Laboratórios e interface
 
 ## 1. Proposta e escopo
 .vektor (nome definido pela equipe) é um tower defense educacional sobre análise de algoritmos. O jogador posiciona operadores em um mapa quadriculado para impedir que vetores de dados cheguem à saída antes de terem suas consultas respondidas. A eficiência dos algoritmos interfere no tempo disponível para resolver cada vetor.
@@ -17,9 +17,9 @@ A referência visual é Arknights: mapa tático, personagens em estilo anime, ch
 - Tomar decisões sobre recursos, alcance e distribuição de operadores.
 
 ### Limites do projeto
-Uma fase funcional, três operadores, quatro ondas e uma instrução inicial formam o escopo prioritário. Menu, diálogos, tutorial e suporte a áudio foram incorporados na Sprint 02. Os sprites foram integrados na Sprint 03. Não há necessidade de backend, contas, inventário, gacha, multiplayer, física complexa ou editor visual de jogos. A quantidade final de fases e personagens será decidida depois dos testes.
+Uma fase funcional, três operadores, quatro ondas e uma instrução inicial formam o escopo prioritário. Menu, diálogos, tutorial e suporte a áudio foram incorporados na Sprint 02. Os sprites foram integrados na Sprint 03. Quatro laboratórios e a nova interface foram incorporados na Sprint 04. Não há necessidade de backend, contas, inventário, gacha, multiplayer, física complexa ou editor visual de jogos. A quantidade final de fases e personagens será decidida depois dos testes.
 
-## 2. Regras atuais (v0.3.0; sem alterações de balanceamento)
+## 2. Regras atuais (v0.4.0; sem alterações de balanceamento)
 O mapa possui 12 × 7 células, uma rota fixa e espaços de implantação. A partida inicia com 22 pontos de implantação (PE) e 5 pontos de integridade. O limite é de seis operadores. O jogador pode implantar ou retirar operadores durante a preparação ou a onda; a retirada devolve metade do custo, arredondada para baixo.
 
 Os PE aumentam em 1 a cada 2,5 segundos de simulação durante a onda, em 2 por vetor resolvido e em 6 ao concluir uma onda que não seja a última. Cada vetor que chega à saída reduz a integridade em 1. A vitória ocorre ao concluir as quatro ondas com integridade positiva; a derrota ocorre ao chegar a zero.
@@ -55,7 +55,7 @@ A fase possui 25 vetores e 289 consultas. As ondas exploram entradas pequenas, b
 - Só um operador pode bloquear e processar um vetor por vez (`e.lock`). A busca binária ignora dados desordenados; merge sort ignora dados já ordenados.
 - A aquisição prioriza o vetor mais avançado no caminho; ordenadores têm prioridade, seguidos pelas buscas binárias e lineares. Entre operadores da mesma classe, quem está há mais tempo sem receber alvo tem preferência. A readquisição só ocorre no próximo passo da simulação.
 - Se o alvo sair do alcance, a tarefa incompleta é descartada; as consultas concluídas e as comparações já contabilizadas permanecem.
-- A v0.2 exibe estados, linha de processamento, pulsos e progresso da tarefa. A barra do vetor mostra consultas pendentes. O total da tarefa é calculado por uma execução auxiliar do algoritmo, fora das estatísticas de comparações simuladas.
+- A v0.4 preserva estados e progresso da tarefa na inspeção contextual; remove os indicadores sobre os chibis e troca ligações contínuas por efeitos de processamento. A barra do vetor mostra consultas pendentes. O total da tarefa é calculado por uma execução auxiliar do algoritmo, fora das estatísticas de comparações simuladas.
 
 ---
 ## 4. Stack e arquitetura
@@ -83,6 +83,7 @@ O projeto não depende do PlayCanvas Editor. A câmera é fixa e ortográfica, o
 | `src/main.js` / `style.css` | Loop, entrada do jogador e interface |
 | `src/dialogue.js` / `dialogues.json` | Cenas e falas do treinamento |
 | `src/tutorial.js` | Eventos e etapas da orientação |
+| `src/lab-model.js` / `labs.js` | Modelos de exercícios, registro de conclusão e telas dos laboratórios |
 | `src/audio.js` / `preferences.js` | Áudio opcional e preferências locais |
 | `tests/` | Testes automatizados da lógica e do fluxo |
 | `index.html` / `preview.html` | Entrada do jogo e prévia independente |
@@ -140,13 +141,37 @@ Dependências npm inalteradas. Para atualizar a Sprint 02, preserve `.git`, `nod
 ### Direção artística e redação
 A ambientação segue em aberto: pesquisa industrial, logística, computação retrô ou instalação universitária. Operadores podem ter nomes próprios e habilidades técnicas. Evitar nomes artificiais, distopias genéricas, frases promocionais e diálogos redundantes. A equipe decide história, nomes e arte.
 
-## 7. Pendências e registro de decisões
+## 7. Sprint 04 — ensino e interface
+Quatro laboratórios independentes e repetíveis, acessíveis pelo menu. A instrutora apresenta conceitos para iniciantes; cada operadora explica a própria habilidade com retratos e reações. O avanço dos exercícios de busca e ordenação depende de ações corretas, com feedback e possibilidade de reiniciar. A conclusão é salva em localStorage (`vektor-labs-v1`), sem desbloqueios obrigatórios.
+
+| Laboratório | Atividades |
+|---|---|
+| Fundamentos | Sequenciar instruções, identificar valor e índice, variar n e observar comparações no pior caso |
+| Busca linear | Encontrar um valor, tratar ausência e relacionar comparações a O(n) |
+| Busca binária | Selecionar o centro, descartar intervalos e identificar a necessidade de ordem |
+| Merge sort | Intercalar partes, contar comparações e comparar o custo de uma consulta e de consultas repetidas |
+
+A contagem nos exercícios de busca e intercalação coincide com os algoritmos reais para as entradas usadas; a tabela de custos executa as funções originais. O botão de prática abre o treinamento existente, não uma fase independente por laboratório. Os roteiros são provisórios, sem história definitiva.
+
+### Revamp visual
+- Menu de tela inteira com o fundo de observação fornecido, nova tipografia, seção Laboratório e seção Operadoras com retratos completos, parâmetros e acesso direto às atividades.
+- HUD com campo de batalha ampliado, métricas essenciais no topo e retratos/custos na faixa inferior. Inspeção abre apenas ao selecionar um vetor ou operadora; telemetria e histórico são acessíveis sob demanda. Resultados incluem consultas, comparações, ordenações e interrupções.
+- Removidos os sinais de estado e barras de tarefa sobre as operadoras nos dois renderizadores. Estados continuam na inspeção. Efeitos de disparo em pulsos, processamento de ordenação, implantação e partículas de conclusão. Regras e parâmetros de combate preservados; apenas o metadado de efeito distingue consulta, ordenação e neutralização.
+- As três sheets foram divididas em 18 PNGs RGBA de 512 × 512, na ordem neutral, explaining, confident, serious, concerned, pleased. Dois fundos foram convertidos para JPEG. As expressões da instrutora e poses anteriores foram preservadas. Script opcional `tools/prepare-sprint04.py` reproduz o tratamento com Pillow.
+
+### Validação da Sprint 04
+24/24 testes Node aprovados, incluindo a vitória nas quatro ondas sem perdas, equivalência entre exercícios e algoritmos, custo amortizado, registro de conclusão e presença dos novos arquivos de arte. O fluxo dos quatro laboratórios, respostas incorretas, conclusão, operadoras, implantação, início de onda, consulta de dados e retorno ao menu foi testado na prévia 2D em Chromium. O navegador bloqueou navegação direta e os testes carregaram o conteúdo HTML com armazenamento local simulado. A engine e o build Vite precisam ser validados na máquina da equipe; dependências não instaladas neste ambiente. Não houve alteração nas dependências npm.
+
+### Próximas sprints
+Sprint 05: campanha com progressão de fases, mapas, cenário, inimigos robóticos e boss. Sprint 06: novas operadoras e laboratórios, balanceamento, narrativa e polimento. Não implementados nesta revisão. A história, os nomes próprios e as artes dos inimigos continuam em aberto.
+
+## 8. Pendências e registro de decisões
 | Situação | Decisão ou pendência |
 |---|---|
 | Definido | Nome .vektor; tower defense educacional; PlayCanvas standalone; cenário 2.5D |
-| Implementado | Sprints 01–03: fase, algoritmos, feedback, menu, tutorial, áudio opcional e integração de arte |
+| Implementado | Sprints 01–04: fase, algoritmos, tutorial, áudio opcional, arte, laboratórios e nova interface |
 | Confirmado | Sprint 02 testada e commitada pela equipe; 19/19 testes v0.3.0 e fluxo 2D no Chromium |
-| A validar | Billboards, build e controles em 3D v0.3.0; áudio real; ritmo e estratégia das ondas |
+| A validar | Renderizador 3D v0.4.0, build Vite, áudio real e balanceamento |
 | A decidir | Universo, história, nomes próprios, inimigos, cenário, músicas e quantidade de fases |
 
 ### Validação da Sprint 03
@@ -158,3 +183,5 @@ Os 19 testes automatizados passaram, incluindo a simulação das quatro ondas se
 - Rev. 02 (30/11/2026): implementação da Sprint 02 com menu, tutorial, diálogos, áudio opcional e feedback de combate. Arte, personagens e integração de sprites adiados para a Sprint 03.
 
 - Rev. 03 (30/11/2026): nome .vektor e integração das ilustrações fornecidas pela equipe. Regras e dependências preservadas.
+
+- Rev. 04 (30/11/2026): quatro laboratórios, registro de conclusão, nova interface, retratos das operadoras, fundos e efeitos. Campanha, inimigos e mapas novos ficam para a próxima sprint.

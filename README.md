@@ -1,4 +1,4 @@
-# .vektor — Sprint 03 (v0.3.0)
+# .vektor — Sprint 04 (v0.4.0)
 
 Protótipo acadêmico de tower defense sobre análise de algoritmos. Sem editor de jogos ou backend. Arte da equipe integrada; nomes próprios e história ainda em aberto.
 
@@ -13,9 +13,18 @@ npm run dev
 
 Abra a URL exibida pelo Vite (normalmente `http://localhost:5173`). O modo principal utiliza o PlayCanvas Engine 2.24.2 instalado localmente. A interface é HTML/CSS. Para gerar os arquivos de distribuição: `npm run build`; para servir o build: `npm run preview`.
 
-Também existe `preview.html`: abra diretamente em um navegador de desktop. É um HTML autossuficiente, sem npm e sem conexão. Utiliza Canvas 2D em vez do PlayCanvas, mas executa a mesma lógica do jogo. Pode ser regenerado com `python make-preview.py`. Para testar apenas a versão 2D no Vite, acrescente `?offline` à URL. Se o PlayCanvas falhar ao inicializar, o jogo mostra a indicação da prévia 2D no cabeçalho.
+Também existe `preview.html`: abra diretamente em um navegador de desktop. É um HTML autossuficiente, sem npm e sem conexão. Utiliza Canvas 2D em vez do PlayCanvas, mas executa a mesma lógica do jogo. Pode ser regenerado com `python make-preview.py`. Para testar apenas a versão 2D no Vite, acrescente `?offline` à URL. Se o PlayCanvas falhar ao inicializar, o jogo mostra a indicação da prévia 2D no rodapé.
 
-## Novidades da Sprint 03
+## Novidades da Sprint 04
+
+- Quatro laboratórios (fundamentos, busca linear, binária e merge sort), com exercícios interativos, contagem de comparações, feedback e conclusão salva localmente. A prática encaminha ao treinamento já existente.
+- Menu com o novo fundo, seção de operadoras e acesso direto aos laboratórios. HUD com controles essenciais, cartas na base, inspeção contextual, dados e histórico sob demanda, resultados redesenhados.
+- Indicadores acima das personagens removidos em 2D e 3D; estados continuam na inspeção. Disparos intermitentes, efeitos de ordenação, implantação e partículas de conclusão.
+- 18 expressões novas de operadoras e dois fundos. `src/lab-model.js`, `src/labs.js` e `tools/prepare-sprint04.py` adicionados. Nenhuma dependência nova.
+
+Atualização da Sprint 03: preserve `.git`, `node_modules`, `package-lock.json` e os arquivos de áudio próprios. Copie os arquivos da nova versão e execute `npm run dev`. Não precisa reinstalar as dependências. Em pasta nova, execute `npm install`.
+
+## Novidades da Sprint 03 (histórico)
 
 - Nome público `.vektor`, menu com a instrutora e cartões ilustrados.
 - Seis poses chibi em PNG RGBA de 512 × 512, cinco expressões separadas, retratos e ícones.
@@ -32,7 +41,7 @@ Também existe `preview.html`: abra diretamente em um navegador de desktop. É u
 - Tutorial na primeira partida, reativável em Treinamento. A instrutora orienta implantação, inspeção e escolhas de algoritmos. A inspeção pausa a simulação até clicar no vetor ou pular o tutorial.
 - Diálogos de treinamento em `src/dialogues.json`, com digitação, Enter para completar/avançar, botão de pular e histórico. Nenhuma história definitiva foi escrita.
 - Dicas contextuais não bloqueantes, exibidas uma vez por tipo de situação, com intervalo mínimo de 7 segundos simulados; registradas no histórico.
-- Estados dos operadores no mapa e na lista de implantados, linha de processamento, progresso por tarefa e pulso de conclusão.
+- Estados e progresso disponíveis no painel de inspeção; indicadores sobre as operadoras e linhas contínuas removidos na Sprint 04.
 - Preferências e conclusão/dispensa do treinamento salvas localmente quando o navegador permite. Nenhum servidor de dados.
 
 A primeira partida inclui o tutorial; selecione Treinamento para repeti-lo. Esc fecha o diálogo ou as configurações; durante a partida cancela a seleção. O botão Pular cena fecha apenas a fala atual; Pular tutorial desativa a orientação obrigatória para a partida.
@@ -68,6 +77,7 @@ As ondas trabalham, em sequência, com dados pequenos, dados já ordenados, reut
 | `src/art.js` | Caminhos de imagens, poses e orientação |
 | `src/dialogue.js` / `dialogues.json` | Controlador de cenas e falas, incluindo metadados de expressão |
 | `src/tutorial.js` | Estados e eventos do tutorial |
+| `src/lab-model.js` / `labs.js` | Exercícios, telas e progresso dos laboratórios |
 | `src/preferences.js` | Preferências locais |
 | `src/audio.js` | Música e efeitos opcionais com HTMLAudioElement |
 | `tests/` | Testes automatizados, sem dependências externas |
@@ -85,10 +95,10 @@ Coloque os arquivos em `public/assets/audio/music/` e `public/assets/audio/sfx/`
 npm test
 ```
 
-19/19 testes aprovados: os 15 anteriores e quatro testes de arquivos de arte, estados de pose, orientação e retratos. A simulação completa das quatro ondas continua vencível sem perdas. O fluxo atualizado da prévia 2D foi exercitado no Chromium: menu, retrato de diálogo, Enter, implantação, inspeção, combate, pausa e retorno ao menu. A política do navegador deste ambiente bloqueou navegação direta para arquivos locais; a prévia foi carregada pelo conteúdo HTML para o teste.
+24/24 testes aprovados, incluindo os 19 anteriores e cinco testes dos laboratórios e assets. A simulação completa das quatro ondas continua vencível sem perdas. O fluxo dos quatro laboratórios, respostas incorretas, conclusão, operadoras, implantação, início de onda, dados e retorno ao menu foi exercitado no Chromium via conteúdo HTML com armazenamento simulado, porque a navegação direta é bloqueada pela política do ambiente.
 
-A equipe confirmou o funcionamento do PlayCanvas e fez commit da Sprint 02. Nesta sprint, o cache npm não contém a dependência e a consulta ao registro falhou por DNS; a inicialização do 3D atualizado e o build Vite ainda precisam ser testados localmente. Os arquivos JavaScript foram verificados sintaticamente. Não foram fornecidas músicas e efeitos, então a reprodução dos recursos reais fica para o teste da equipe.
+O cache npm deste ambiente não contém PlayCanvas/Vite. A inicialização do 3D atualizado e o build Vite precisam ser testados localmente. Os arquivos JavaScript foram verificados sintaticamente. Nenhuma música ou efeito real foi incluído.
 
-A Sprint 03 utiliza as 12 ilustrações fornecidas pela equipe, convertidas em 19 arquivos PNG de trabalho. Inimigos e cenário ainda são provisórios. História, nomes próprios, fundos ilustrados e áudio real ficam para revisões futuras.
+Inimigos, mapas novos, campanha, boss e novas operadoras estão fora da Sprint 04. História e nomes próprios continuam em aberto.
 
 Referência de API: https://developer.playcanvas.com/user-manual/engine/standalone/

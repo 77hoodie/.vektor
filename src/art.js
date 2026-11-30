@@ -10,3 +10,4 @@ export function spritePose(op,clock){
 }
 export function spriteFacing(previous,targetX,originX){return Math.abs(targetX-originX)>.04?(targetX>originX?1:-1):previous;}
 export function portrait(expression){return art('instructor/expressions/'+(['neutral','explaining','serious','concerned','pleased'].includes(expression)?expression:'neutral')+'.png');}
+export function characterPortrait(type,expression='neutral'){return type==='instructor'?portrait(expression):art(type+'/expressions/'+(['neutral','explaining','confident','serious','concerned','pleased'].includes(expression)?expression:'neutral')+'.png');}

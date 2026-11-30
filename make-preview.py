@@ -6,9 +6,9 @@ src=root/'src'
 html=(root/'index.html').read_text()
 html=html.replace('<link rel="stylesheet" href="./src/style.css">','<style>'+ (src/'style.css').read_text()+'</style>')
 artroot=root/'public/assets/characters'
-embedded={p.relative_to(artroot).as_posix():'data:image/png;base64,'+base64.b64encode(p.read_bytes()).decode() for p in artroot.rglob('*.png')}
+embedded={p.relative_to(artroot).as_posix():('data:image/jpeg;base64,' if p.suffix=='.jpg' else 'data:image/png;base64,')+base64.b64encode(p.read_bytes()).decode() for p in artroot.rglob('*') if p.suffix in ('.png','.jpg')}
 parts=['const EMBEDDED_ART = '+json.dumps(embedded)+';', 'const scenes = '+(src/'dialogues.json').read_text()+';']
-for name in ['algorithms.js','level.js','game.js','art.js','renderer2d.js','dialogue.js','tutorial.js','audio.js','preferences.js','main.js']:
+for name in ['algorithms.js','level.js','game.js','art.js','renderer2d.js','dialogue.js','tutorial.js','audio.js','preferences.js','lab-model.js','labs.js','main.js']:
     code=(src/name).read_text()
     code=re.sub(r'^import .*?;\s*$', '', code, flags=re.M)
     code=re.sub(r'^export ', '', code, flags=re.M)
