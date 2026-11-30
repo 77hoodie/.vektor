@@ -6,7 +6,7 @@ export const FOOT_Y=480/512;
 export function spritePose(op,clock){
   // Animation is visual only and follows simulation time (including pause/speed).
   const cycle=(clock+op.id*.067)% .34;
-  return op.job&&(op.type==='merge'||cycle<.12)?'attack':'idle';
+  return op.job&&(['merge','hash'].includes(op.type)||cycle<.12)?'attack':'idle';
 }
 export function spriteFacing(previous,targetX,originX){return Math.abs(targetX-originX)>.04?(targetX>originX?1:-1):previous;}
 export function portrait(expression){return art('instructor/expressions/'+(['neutral','explaining','serious','concerned','pleased'].includes(expression)?expression:'neutral')+'.png');}

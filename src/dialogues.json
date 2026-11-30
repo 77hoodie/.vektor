@@ -93,5 +93,437 @@
         "text": "Alguns vetores passaram sem terminar as consultas. Reveja o alcance e a compatibilidade dos operadores antes de tentar novamente."
       }
     ]
+  },
+  "01-01-before": {
+    "pauseBattle": true,
+    "title": "01-01-before",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Instrutora",
+        "expression": "neutral",
+        "text": "Lina, você fica na recepção hoje. É o primeiro teste da pessoa nova."
+      },
+      {
+        "speaker": "Lina",
+        "expression": "pleased",
+        "text": "Certo. Já mostrei o painel de entrada?"
+      },
+      {
+        "speaker": "Instrutora",
+        "expression": "explaining",
+        "text": "Ainda não. A rota começa no portão vermelho. Vocês precisam verificar as cargas antes da saída."
+      },
+      {
+        "speaker": "Lina",
+        "expression": "neutral",
+        "text": "Pode me colocar perto do portão. Essas primeiras máquinas são pequenas."
+      }
+    ]
+  },
+  "01-01-after": {
+    "pauseBattle": true,
+    "title": "01-01-after",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Lina",
+        "expression": "pleased",
+        "text": "A recepção está livre. Vou avisar a distribuição."
+      },
+      {
+        "speaker": "Instrutora",
+        "expression": "neutral",
+        "text": "Registre a quantidade de consultas antes de sair. A Zerone está esperando vocês no corredor."
+      }
+    ]
+  },
+  "01-02-before": {
+    "pauseBattle": true,
+    "title": "01-02-before",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Zerone",
+        "expression": "neutral",
+        "text": "Lina, conferiu a lista de cargas?"
+      },
+      {
+        "speaker": "Lina",
+        "expression": "concerned",
+        "text": "Só a primeira metade. Mandaram outra remessa agora."
+      },
+      {
+        "speaker": "Zerone",
+        "expression": "explaining",
+        "text": "As de etiqueta azul já vêm em ordem. Posso cuidar dessas."
+      },
+      {
+        "speaker": "Lina",
+        "expression": "confident",
+        "text": "Beleza. Fico com as outras."
+      }
+    ]
+  },
+  "01-02-after": {
+    "pauseBattle": true,
+    "title": "01-02-after",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Zerone",
+        "expression": "serious",
+        "text": "Tem uma entrega da triagem misturada aqui."
+      },
+      {
+        "speaker": "Lina",
+        "expression": "neutral",
+        "text": "Aquela caixa maior?"
+      },
+      {
+        "speaker": "Zerone",
+        "expression": "neutral",
+        "text": "Sim. Está com vinte e quatro consultas. Vou pedir para a Maji conferir."
+      }
+    ]
+  },
+  "01-03-before": {
+    "pauseBattle": true,
+    "title": "01-03-before",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Maji",
+        "expression": "neutral",
+        "text": "Recebi a caixa. A etiqueta diz que a carga foi ordenada, mas os dados chegaram misturados."
+      },
+      {
+        "speaker": "Zerone",
+        "expression": "serious",
+        "text": "Então não consigo usar o procedimento que estava previsto."
+      },
+      {
+        "speaker": "Maji",
+        "expression": "explaining",
+        "text": "Coloque-me mais perto da entrada. Deixo os dados em ordem antes de chegarem até você."
+      },
+      {
+        "speaker": "Lina",
+        "expression": "neutral",
+        "text": "E eu pego as cargas pequenas. Fechado."
+      }
+    ]
+  },
+  "01-03-after": {
+    "pauseBattle": true,
+    "title": "01-03-after",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Maji",
+        "expression": "concerned",
+        "text": "Tem mais um registro aqui. Uma unidade de quatro módulos foi enviada para o anexo."
+      },
+      {
+        "speaker": "Instrutora",
+        "expression": "serious",
+        "text": "Isso não estava no roteiro do teste. Vou bloquear a próxima remessa."
+      },
+      {
+        "speaker": "Zerone",
+        "expression": "neutral",
+        "text": "Já está em movimento."
+      }
+    ]
+  },
+  "01-04-before": {
+    "pauseBattle": true,
+    "title": "01-04-before",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Instrutora",
+        "expression": "serious",
+        "text": "A unidade passou pelo portão. Se chegar ao terminal, o teste será interrompido."
+      },
+      {
+        "speaker": "Maji",
+        "expression": "explaining",
+        "text": "Os quatro módulos são independentes. Podemos trabalhar em paralelo."
+      },
+      {
+        "speaker": "Lina",
+        "expression": "neutral",
+        "text": "Me coloca onde eu consiga pegar as cargas menores também."
+      },
+      {
+        "speaker": "Zerone",
+        "expression": "serious",
+        "text": "Vou ficar com os módulos ordenados."
+      }
+    ]
+  },
+  "01-04-after": {
+    "pauseBattle": true,
+    "title": "01-04-after",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Instrutora",
+        "expression": "neutral",
+        "text": "Recebi o registro da unidade. A ordem de envio veio da manutenção, não daqui."
+      },
+      {
+        "speaker": "Maji",
+        "expression": "concerned",
+        "text": "A Komi está de plantão?"
+      },
+      {
+        "speaker": "Instrutora",
+        "expression": "neutral",
+        "text": "Está. Vou pedir que ela abra o segundo setor para vocês."
+      }
+    ]
+  },
+  "02-01-before": {
+    "pauseBattle": true,
+    "title": "02-01-before",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Awa",
+        "expression": "neutral",
+        "text": "Komi, você viu meu lançador?"
+      },
+      {
+        "speaker": "Komi",
+        "expression": "serious",
+        "text": "Na bancada. Tirei de cima dos cabos."
+      },
+      {
+        "speaker": "Awa",
+        "expression": "confident",
+        "text": "Ah, valeu."
+      },
+      {
+        "speaker": "Instrutora",
+        "expression": "neutral",
+        "text": "Awa, preciso de você na recepção da manutenção. O orçamento de implantação está baixo."
+      },
+      {
+        "speaker": "Awa",
+        "expression": "explaining",
+        "text": "Se as caixas forem pequenas, consigo ordenar gastando pouco PE. Só não me manda aquelas enormes."
+      },
+      {
+        "speaker": "Komi",
+        "expression": "neutral",
+        "text": "Deixa as enormes comigo depois."
+      }
+    ]
+  },
+  "02-01-after": {
+    "pauseBattle": true,
+    "title": "02-01-after",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Awa",
+        "expression": "pleased",
+        "text": "Pronto. Sobrou até um pouco de PE."
+      },
+      {
+        "speaker": "Komi",
+        "expression": "neutral",
+        "text": "A próxima fila é minha. As etiquetas estão certas, mas algumas posições foram trocadas."
+      },
+      {
+        "speaker": "Awa",
+        "expression": "neutral",
+        "text": "Quer que eu fique?"
+      },
+      {
+        "speaker": "Komi",
+        "expression": "pleased",
+        "text": "Pode ficar. Vou precisar de ajuda na saída."
+      }
+    ]
+  },
+  "02-02-before": {
+    "pauseBattle": true,
+    "title": "02-02-before",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Komi",
+        "expression": "explaining",
+        "text": "Olha a lista. Quase tudo já está no lugar, só alguns valores estão invertidos."
+      },
+      {
+        "speaker": "Maji",
+        "expression": "neutral",
+        "text": "A minha ordenação funciona, mas você provavelmente termina antes."
+      },
+      {
+        "speaker": "Komi",
+        "expression": "confident",
+        "text": "Vou começar por essas cargas. Maji, pega as que vierem bem misturadas."
+      },
+      {
+        "speaker": "Awa",
+        "expression": "neutral",
+        "text": "E eu fico por aqui. Sem mexer nos seus cabos."
+      }
+    ]
+  },
+  "02-02-after": {
+    "pauseBattle": true,
+    "title": "02-02-after",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Komi",
+        "expression": "serious",
+        "text": "Os registros mostram muitas consultas repetidas na próxima remessa."
+      },
+      {
+        "speaker": "Maji",
+        "expression": "neutral",
+        "text": "Dá para ordenar, mas talvez seja mais rápido manter um índice."
+      },
+      {
+        "speaker": "Komi",
+        "expression": "neutral",
+        "text": "A Hyo está na sala de instrumentação. Vou chamar."
+      }
+    ]
+  },
+  "02-03-before": {
+    "pauseBattle": true,
+    "title": "02-03-before",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Hyo",
+        "expression": "concerned",
+        "text": "Espera, preciso devolver esse adaptador antes de sair."
+      },
+      {
+        "speaker": "Maji",
+        "expression": "serious",
+        "text": "É o meu?"
+      },
+      {
+        "speaker": "Hyo",
+        "expression": "neutral",
+        "text": "É. Tá funcionando."
+      },
+      {
+        "speaker": "Komi",
+        "expression": "neutral",
+        "text": "Hyo. A remessa."
+      },
+      {
+        "speaker": "Hyo",
+        "expression": "explaining",
+        "text": "Ah, sim. Posso montar uma tabela para as chaves e consultar direto na gaveta certa. Vai consumir memória, mas tem consulta suficiente para valer a pena."
+      },
+      {
+        "speaker": "Maji",
+        "expression": "neutral",
+        "text": "Vamos conferir a carga antes de construir o índice."
+      }
+    ]
+  },
+  "02-03-after": {
+    "pauseBattle": true,
+    "title": "02-03-after",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Hyo",
+        "expression": "serious",
+        "text": "Consegui ler o registro da última máquina. Tem uma fila nova de consultas no servidor de origem."
+      },
+      {
+        "speaker": "Komi",
+        "expression": "concerned",
+        "text": "Então a unidade pesada vai receber mais carga no caminho?"
+      },
+      {
+        "speaker": "Hyo",
+        "expression": "neutral",
+        "text": "Pelo que aparece aqui, vai."
+      },
+      {
+        "speaker": "Instrutora",
+        "expression": "serious",
+        "text": "Preparem a equipe. Vou tentar suspender as próximas entregas."
+      }
+    ]
+  },
+  "02-04-before": {
+    "pauseBattle": true,
+    "title": "02-04-before",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Instrutora",
+        "expression": "serious",
+        "text": "Não consegui suspender tudo. A unidade está a caminho e vai receber reforços."
+      },
+      {
+        "speaker": "Zerone",
+        "expression": "neutral",
+        "text": "Temos a lista inicial de módulos?"
+      },
+      {
+        "speaker": "Hyo",
+        "expression": "explaining",
+        "text": "Tem. A fila pode aumentar durante a operação."
+      },
+      {
+        "speaker": "Komi",
+        "expression": "serious",
+        "text": "Precisamos reservar posições para os drones também."
+      },
+      {
+        "speaker": "Lina",
+        "expression": "neutral",
+        "text": "Certo. Escolhe quem vai para cada trecho. A gente se fala pelo painel."
+      }
+    ]
+  },
+  "02-04-after": {
+    "pauseBattle": true,
+    "title": "02-04-after",
+    "narrative": true,
+    "lines": [
+      {
+        "speaker": "Hyo",
+        "expression": "pleased",
+        "text": "A fila zerou. Não tem mais entrega pendente."
+      },
+      {
+        "speaker": "Komi",
+        "expression": "neutral",
+        "text": "Vou fechar os portões até a manutenção conferir as ordens de envio."
+      },
+      {
+        "speaker": "Awa",
+        "expression": "neutral",
+        "text": "Posso voltar pra bancada agora?"
+      },
+      {
+        "speaker": "Komi",
+        "expression": "pleased",
+        "text": "Pode. Tira o chiclete."
+      },
+      {
+        "speaker": "Instrutora",
+        "expression": "neutral",
+        "text": "Obrigada, pessoal. Deixem os relatórios na minha sala. Amanhã a gente revisa o que aconteceu."
+      }
+    ]
   }
 }

@@ -42,3 +42,19 @@ export function runAlgorithm(generator) {
   while (!step.done) { comparisons++; step = generator.next(); }
   return { result: step.value, comparisons };
 }
+// Os passos de ordenação correspondem a comparações entre chaves.
+export function* bubbleSort(input) {
+ const a=[...input];
+ for(let end=a.length-1;end>0;end--){let changed=false;for(let i=0;i<end;i++){yield {indices:[i,i+1],key:null};if(a[i]>a[i+1]){[a[i],a[i+1]]=[a[i+1],a[i]];changed=true;}}if(!changed)break;}return a;
+}
+export function* insertionSort(input) {
+ const a=[...input];for(let i=1;i<a.length;i++){const v=a[i];let j=i-1;while(j>=0){yield {indices:[j,i],key:null};if(a[j]<=v)break;a[j+1]=a[j];j--;}a[j+1]=v;}return a;
+}
+export const hashIndex=(key,size)=>((key%size)+size)%size;
+// Encadeamento separado. Custo modelado: alocação por bucket, hash, inserção e comparação.
+export function* buildHash(values,capacity=Math.max(1,values.length*2+1)){
+ const buckets=[];for(let i=0;i<capacity;i++){yield {operation:'allocate'};buckets.push([]);}
+ for(let i=0;i<values.length;i++){const key=values[i];yield {operation:'hash'};const bucket=buckets[hashIndex(key,capacity)];yield {operation:'insert'};bucket.push(key);}return buckets;
+}
+export function* hashSearch(buckets,key){yield {operation:'hash',key};const bucket=buckets[hashIndex(key,buckets.length)];for(const v of bucket){yield {operation:'compare',key};if(v===key)return true;}return false;}
+export function measureWork(gen){let steps=0,comparisons=0,s=gen.next();while(!s.done){steps++;if(!s.value.operation||s.value.operation==='compare')comparisons++;s=gen.next();}return {result:s.value,steps,comparisons};}
