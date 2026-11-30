@@ -1,0 +1,3 @@
+export const DEFAULTS={music:.45,sfx:.65,textSpeed:45,hints:true,trained:false};
+export function readPreferences(storage){try{const raw=JSON.parse(storage?.getItem('code-defender.preferences.v2')||'{}');return {...DEFAULTS,music:Number.isFinite(raw.music)?Math.max(0,Math.min(1,raw.music)):DEFAULTS.music,sfx:Number.isFinite(raw.sfx)?Math.max(0,Math.min(1,raw.sfx)):DEFAULTS.sfx,textSpeed:[25,45,85,10000].includes(raw.textSpeed)?raw.textSpeed:45,hints:typeof raw.hints==='boolean'?raw.hints:true,trained:raw.trained===true};}catch{return {...DEFAULTS};}}
+export function savePreferences(storage,prefs){try{storage?.setItem('code-defender.preferences.v2',JSON.stringify(prefs));}catch{/* private browsing or local file */}}

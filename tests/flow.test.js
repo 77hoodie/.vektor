@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Dialogue} from '../src/dialogue.js';
+import {Tutorial} from '../src/tutorial.js';
+import {readPreferences,savePreferences,DEFAULTS} from '../src/preferences.js';
+import {readFileSync} from 'node:fs';
+const scenes=JSON.parse(readFileSync(new URL('../src/dialogues.json',import.meta.url),'utf8'));
+test('Enter completa a fala, avança e encerra o diálogo',()=>{const d=new Dialogue(scenes);assert.ok(d.open('intro'));assert.ok(d.blocking);d.tick(.1,45);assert.ok(d.text.length>0);d.advance();assert.ok(d.complete);assert.equal(d.index,0);d.advance();assert.equal(d.index,1);d.advance();d.advance();assert.equal(d.active,null);assert.equal(d.history.length,2);});
+test('pular diálogo libera bloqueio e mantém histórico de falas exibidas',()=>{const d=new Dialogue(scenes);d.open('intro');d.close();assert.equal(d.blocking,false);assert.equal(d.history.length,1);});
+test('tutorial reage à implantação, à primeira ameaça e à inspeção',()=>{const t=new Tutorial();t.reset(true);assert.equal(t.begin(),'intro');assert.equal(t.action('deploy','linear'),'placed');t.action('start');assert.equal(t.check({phase:'running',wave:0,enemies:[{}]}),'inspect');assert.ok(t.hold);assert.equal(t.action('inspect','enemy'),'inspected');assert.equal(t.hold,false);assert.equal(t.check({phase:'prep',wave:1}),'binary');assert.equal(t.check({phase:'prep',wave:1}),null);assert.equal(t.check({phase:'prep',wave:2}),'merge');t.skip();assert.equal(t.check({phase:'prep',wave:3}),null);});
+test('preferências persistem e dados inválidos não quebram a inicialização',()=>{const store=new Map();const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};assert.deepEqual(readPreferences(storage),DEFAULTS);savePreferences(storage,{...DEFAULTS,trained:true,music:.2});assert.equal(readPreferences(storage).trained,true);assert.equal(readPreferences(storage).music,.2);storage.setItem('code-defender.preferences.v2','{');assert.deepEqual(readPreferences(storage),DEFAULTS);});

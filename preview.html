@@ -1,0 +1,292 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code Defender · Sprint 02</title><style>:root{color-scheme:dark;--bg:#10171b;--panel:#182126;--line:#334148;--muted:#9cabb0;--text:#edf1ec;--accent:#bddeac;--green:#749b79;font:15px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button{font:inherit;cursor:pointer;border:1px solid #43525a;border-radius:4px;background:#222d33;color:var(--text);padding:8px 12px;white-space:nowrap}button:hover:not(:disabled){border-color:var(--accent)}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.38;cursor:not-allowed}[hidden]{display:none!important}.shell{max-width:1400px;margin:auto;padding:24px 32px 16px}header{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px;line-height:1.2}h1 span{color:#80918f;font-weight:400;font-size:22px}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:750;color:#a1b3b0;margin-bottom:7px}.renderer{border:1px solid var(--line);padding:7px 10px;font-size:11px;color:#b5c6bb;white-space:nowrap}.status{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);background:#192328;margin-bottom:16px}.status>div{padding:12px 16px;border-right:1px solid var(--line);min-width:0}.status>div:last-child{border:none}.status small{display:block;font-size:9px;letter-spacing:.9px;font-weight:700;color:var(--muted);margin-bottom:5px}.status strong{font-variant-numeric:tabular-nums;font-size:24px;font-weight:650;white-space:nowrap}.status em{font-size:12px;font-style:normal;color:var(--muted)}main{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:16px;align-items:start}.field,.panel{background:var(--panel);border:1px solid var(--line);border-radius:5px}.field-head{display:flex;align-items:center;justify-content:space-between;padding:14px 17px;gap:12px}h2{font-size:18px;letter-spacing:-.35px;font-weight:650}.controls{display:flex;gap:6px}.controls button{font-size:12px}.board{position:relative;width:100%;aspect-ratio:1.79;background:#11191d;overflow:hidden;border-block:1px solid var(--line)}canvas{width:100%;height:100%;display:block;touch-action:manipulation;cursor:crosshair}.board-label{position:absolute;top:12px;left:14px;pointer-events:none;color:#a5b5b3;font-size:10px;letter-spacing:1.4px}.dot{display:inline-block;width:7px;height:7px;background:var(--accent);margin-right:5px}.legend{display:flex;flex-wrap:wrap;gap:13px;padding:10px 14px;font-size:10px;color:#b2c0c2}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;display:inline-block;border:1px solid #798883}.path{background:#626a70}.deploy{background:#3c5e50}.unordered{background:#c27a76}.ordered{background:#76b9d2}.exit{background:#6da6ed}.wave-info{display:flex;gap:14px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:14px 16px}.wave-info p{font-size:13px;line-height:1.4}.wave-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.primary{color:#19271a;background:var(--accent);font-weight:750;border-color:var(--accent)}.primary:hover:not(:disabled){background:#d7edcb}aside{display:grid;gap:12px}.panel{padding:15px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.panel h2{margin-bottom:8px}.cards{display:grid;gap:7px;margin:12px 0}.op-card{display:grid;grid-template-columns:42px 1fr auto;gap:10px;text-align:left;align-items:center;width:100%;padding:9px 8px;background:#202c31;white-space:normal}.op-card.active{border-color:var(--accent);background:#303e37;box-shadow:inset 3px 0 var(--accent)}.op-card.unaffordable{opacity:.63}.op-icon{display:grid;place-items:center;width:39px;height:42px;border:1px solid currentColor;background:#172026;font-size:13px;font-weight:750}.op-name{display:block;font-weight:700;font-size:13px}.op-meta{display:block;color:#9eafb0;font-size:10px;margin-top:4px}.cost{font-size:18px;font-weight:700;color:var(--accent)}.tiny{font-size:11px}.inspect{min-height:176px}.inspect button{margin-top:10px;font-size:12px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin:10px 0}.detail-grid span{display:block;font-size:10px;color:var(--muted)}.detail-grid b{display:block;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}.vector{display:flex;gap:3px;flex-wrap:wrap;margin-top:8px;max-height:95px;overflow:auto}.vector span{background:#29373d;border:1px solid #3d4b50;border-radius:2px;padding:2px 4px;font:10px ui-monospace,monospace;color:#c3d0d1}.vector span.current{border-color:#ebc784;background:#665133;color:white}.vector span.target{color:#b9e9c3}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}#log{display:grid;gap:4px;font:11px ui-monospace,monospace;color:#b5c4c5;min-height:54px}#log div:first-child{color:var(--accent)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:9px 0}.stats div{border-left:2px solid #50675b;padding-left:8px}.stats b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.stats small{font-size:10px;color:var(--muted)}footer{display:flex;justify-content:space-between;gap:10px;color:#829391;font-size:10px;margin-top:16px}.result{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;background:#10181de8;padding:20px;z-index:2}.result h2{font-size:32px}.result p{color:#a9b9b7}.result button{justify-self:center}.progress{height:5px;background:#39484c;margin-top:6px;border-radius:2px;overflow:hidden}.progress i{display:block;height:100%;background:#a9d6ab}.warn{color:#e5b083}@media(max-width:900px){.shell{padding:16px}main{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}.status>div{padding:10px}.status strong{font-size:20px}}@media(max-width:540px){.shell{padding:10px}header{align-items:start}h1{font-size:24px}.renderer{font-size:9px}.status{grid-template-columns:repeat(3,1fr)}.status>div{border-bottom:1px solid var(--line)}.status strong{font-size:19px}.field-head{padding:10px}.field-head h2{font-size:14px}.controls button{padding:5px 6px;font-size:10px}.board{aspect-ratio:1.5}.wave-info{align-items:start;flex-direction:column}.wave-info button{width:100%}aside,.bottom{grid-template-columns:1fr}footer{flex-direction:column}.legend{gap:6px}.board-label{font-size:8px}}
+
+/* Sprint 02: telas e feedback. Sem arte definitiva. */
+.header-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:flex-end}.header-actions button,footer button{font-size:11px;padding:6px 9px}.menu-screen{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:minmax(260px,390px) minmax(0,580px);align-items:center;justify-content:center;gap:50px;padding:36px;background:#10171b;overflow:auto}.menu-inner h1{font-size:clamp(56px,8vw,94px);line-height:.93;letter-spacing:-4px;margin:18px 0 20px}.menu-inner>p{color:var(--muted);line-height:1.5}.menu-actions{display:grid;gap:9px;max-width:320px;margin:28px 0 20px}.menu-actions button{text-align:left;font-size:16px;padding:14px 16px}.menu-preview{min-height:350px;border:1px solid var(--line);background:#182126;position:relative;overflow:hidden;display:grid;place-items:center}.menu-grid{width:75%;aspect-ratio:1.25;transform:rotate(-26deg) skew(12deg);background:repeating-linear-gradient(90deg,transparent 0 42px,#33454a 42px 44px),repeating-linear-gradient(0deg,#263a34 0 42px,#33454a 42px 44px);box-shadow:0 12px 0 #0e1519;border:2px solid #41554e}.menu-preview-label{position:absolute;left:15px;bottom:15px;color:var(--muted);font-size:11px;letter-spacing:1px}.overlay{position:fixed;inset:0;background:#080e12c9;display:grid;place-items:center;padding:18px;z-index:10}.dialogue-overlay{align-items:end;padding-bottom:clamp(16px,7vh,70px)}.dialogue-box,.modal-box{width:min(100%,760px);background:#19252b;border:1px solid #66796f;border-radius:5px;padding:22px;box-shadow:0 12px 40px #0007}.dialogue-head,.modal-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.dialogue-head small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.speaker-mark{display:grid;place-items:center;border:1px solid #829a8b;width:44px;height:44px;color:var(--accent);font-weight:700}.dialogue-box>p{min-height:86px;line-height:1.7;font-size:16px;white-space:pre-wrap}.dialogue-actions{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:15px;flex-wrap:wrap}.dialogue-actions button:first-child{margin-right:auto}.modal-box{max-width:510px;max-height:85vh;overflow:auto}.modal-head{justify-content:space-between}.modal-head button{padding:4px 10px}.setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.setting input[type=range]{width:42%;accent-color:var(--accent)}.setting input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}.setting select{background:#202d32;border:1px solid var(--line);color:var(--text);padding:7px}.setting output{min-width:42px;text-align:right}.modal-box p{line-height:1.5;margin:10px 0}.training-bar,.tip-bar{border-top:1px solid #53675c;background:#263831;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}.training-bar strong,.tip-bar strong{color:var(--accent);font-size:11px}.training-bar p,.tip-bar p{margin-top:4px;line-height:1.4}.tip-bar{background:#202f38;border-color:#4c6778}.tip-bar strong{color:#9bc9e6}.training-bar button,.tip-bar button{font-size:11px}.deployed{display:grid;gap:5px;margin-top:12px}.deployed:empty{display:none}.deployed button{display:flex;align-items:center;gap:8px;text-align:left;white-space:normal;padding:7px;font-size:11px}.state-dot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--state-color)}.deployed button span:last-child{margin-left:auto;text-align:right;color:var(--muted)}.deployed button[aria-pressed=true]{border-color:var(--accent)}.state-line{display:flex;align-items:center;gap:7px;margin:9px 0;color:var(--text)}.history-entry{border-top:1px solid var(--line);padding:10px 0}.history-entry strong{font-size:12px;color:var(--accent)}.history-entry p{font-size:14px;margin:5px 0}.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.result{z-index:2}.result h2{font-size:clamp(19px,4vw,32px)}
+@media(max-width:700px){.menu-screen{grid-template-columns:1fr;align-content:center;gap:18px;padding:24px}.menu-preview{display:none}.menu-inner h1{font-size:64px}.dialogue-box,.modal-box{padding:16px}.dialogue-box>p{font-size:14px}.header-actions{max-width:50%}.training-bar{align-items:flex-start}.dialogue-actions .tiny{display:none}}
+</style></head><body>
+<div class="shell" id="battle" inert><header><div><div class="eyebrow">PROTÓTIPO / SPRINT 02</div><h1>Code Defender<span> / 02</span></h1></div><div class="header-actions"><div class="renderer" id="renderer">Inicializando PlayCanvas…</div><button id="battleSettings">Configurações</button><button id="backMenu">Menu</button></div></header>
+<div class="status"><div><small>INTEGRIDADE</small><strong id="hp">5 / 5</strong></div><div><small>PONTOS DE IMPLANTAÇÃO</small><strong id="dp">22 <em>PE</em></strong></div><div><small>ONDA</small><strong id="wave">01 / 04</strong></div><div><small>OPERADORES</small><strong id="count">0 / 6</strong></div><div><small>COMPARAÇÕES</small><strong id="ops">0</strong></div></div>
+<main><section class="field"><div class="field-head"><div><div class="eyebrow" id="phase">PREPARAÇÃO</div><h2 id="waveTitle">Primeiras consultas</h2></div><div class="controls"><button id="pause" disabled>Pausar</button><button id="speed" title="Alternar velocidade">1×</button><button id="reset" title="Reiniciar partida">Reiniciar</button></div></div><div class="board" id="board"><canvas id="gameCanvas" aria-label="Tabuleiro de defesa"></canvas><div class="board-label"><span class="dot"></span> CAMPO DE TESTE</div><div class="result" id="result" hidden></div></div><div class="legend"><span><i class="path"></i> Caminho</span><span><i class="deploy"></i> Implantação</span><span><i class="unordered"></i> Vetor desordenado</span><span><i class="ordered"></i> Vetor ordenado</span><span><i class="exit"></i> Saída</span></div><div id="trainingBar" class="training-bar" hidden><div><strong>Instrutora</strong><p id="trainingInstruction"></p></div><button id="skipTraining">Pular tutorial</button></div><div id="tipBar" class="tip-bar" hidden><div><strong>Instrutora</strong><p id="tipText"></p></div><button id="dismissTip" aria-label="Fechar dica">×</button></div><div class="wave-info"><div><p id="hint"></p><small id="groups"></small></div><button class="primary" id="start">Iniciar onda 1</button></div></section>
+<aside><section class="panel"><div class="eyebrow">01 / IMPLANTAÇÃO</div><h2>Operadores</h2><p class="muted">Selecione um operador e clique em uma célula livre.</p><div id="cards" class="cards"></div><p class="muted tiny" id="selection">Nenhum operador selecionado.</p><div id="deployed" class="deployed"></div></section><section class="panel inspect"><div class="eyebrow">02 / INSPEÇÃO</div><h2 id="inspectTitle">Inspecionar</h2><div id="inspectBody" class="muted">Clique em um vetor ou operador no tabuleiro para ver seus dados.</div><button id="remove" hidden>Retirar operador</button></section></aside></main>
+<section class="bottom"><div class="panel"><div class="eyebrow">03 / TELEMETRIA</div><h2>Registro da partida</h2><div id="log" aria-live="polite"></div></div><div class="panel"><div class="eyebrow">04 / RESULTADOS</div><h2>Processamento</h2><div id="stats" class="stats"></div><p class="tiny muted">A unidade medida é a comparação entre chaves. A velocidade dos operadores e os custos de implantação são valores de balanceamento.</p></div></section><footer>Espaço: iniciar / pausar · Esc: cancelar seleção · 1, 2, 3: escolher operador <span><button id="showHistory">Histórico de diálogos</button> · v0.2</span></footer></div>
+<section id="menu" class="menu-screen" aria-label="Menu principal">
+  <div class="menu-inner"><div class="eyebrow">VERSÃO DE TESTE / 0.2.0</div><h1>Code<br>Defender</h1><p>Defesa de vetores e análise de algoritmos.</p><div class="menu-actions"><button class="primary" id="playGame">Iniciar partida</button><button id="trainingGame">Treinamento</button><button id="menuSettings">Configurações</button><button id="credits">Créditos</button></div><p id="menuNote" class="muted">A primeira partida inclui instruções.</p></div>
+  <div class="menu-preview" aria-hidden="true"><div class="menu-grid"></div><div class="menu-preview-label">CAMPO DE TESTE / 01</div></div>
+</section>
+<div id="dialogueOverlay" class="overlay dialogue-overlay" hidden><section class="dialogue-box" role="dialog" aria-modal="true" aria-labelledby="speaker"><div class="dialogue-head"><span class="speaker-mark" aria-hidden="true">I</span><div><strong id="speaker">Instrutora</strong><small id="lineCount"></small></div></div><p id="dialogueText" aria-live="off"></p><div class="dialogue-actions"><button id="skipDialogue">Pular cena</button><span class="muted tiny">Enter: completar / avançar</span><button id="advanceDialogue" class="primary">Avançar</button></div></section></div>
+<div id="modal" class="overlay" hidden><section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" aria-label="Fechar">×</button></div>
+<div id="settingsPane" hidden><label class="setting">Música <input id="musicVolume" type="range" min="0" max="100" value="45"><output id="musicValue">45%</output></label><label class="setting">Efeitos <input id="sfxVolume" type="range" min="0" max="100" value="65"><output id="sfxValue">65%</output></label><label class="setting">Velocidade do texto <select id="textSpeed"><option value="25">Lenta</option><option value="45">Normal</option><option value="85">Rápida</option><option value="10000">Instantânea</option></select></label><label class="setting"><span>Dicas contextuais</span><input id="hintsEnabled" type="checkbox" checked></label><button id="fullscreen">Alternar tela cheia</button><p class="muted tiny" id="settingsMessage"></p></div>
+<div id="creditsPane" hidden><p>Projeto acadêmico de Análise e Projeto de Algoritmos.</p><p class="muted">PlayCanvas Engine, Vite e JavaScript. Créditos dos integrantes, arte e faixas serão adicionados pela equipe.</p></div>
+<div id="historyPane" hidden><div id="dialogueHistory"></div><p class="muted">As falas ficam registradas durante a partida.</p></div>
+<div id="confirmPane" hidden><p id="confirmMessage"></p><div class="dialogue-actions"><button id="cancelConfirm">Cancelar</button><button id="acceptConfirm" class="primary">Confirmar</button></div></div>
+</section></div>
+<script type="module">
+const scenes = {
+  "intro": {"pauseBattle": true, "lines": [
+    {"speaker":"Instrutora","expression":"neutral","text":"Os vetores entram pela célula vermelha e seguem até a saída azul. Precisamos responder às consultas antes que cheguem lá."},
+    {"speaker":"Instrutora","expression":"explaining","text":"Selecione Busca linear e implante perto do caminho. Cada torre tem alcance e custo em PE."}
+  ]},
+  "placed": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"neutral","text":"O alcance aparece ao selecionar a torre. Inicie a primeira onda quando estiver pronto."}]},
+  "inspect": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"explaining","text":"Clique no primeiro vetor para inspecioná-lo. Ele tem 12 elementos e duas consultas. A comparação destacada muda conforme a busca avança."}]},
+  "inspected": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"neutral","text":"Uma consulta termina mesmo quando a chave não existe. A barra verde mostra quantas consultas ainda faltam; a barra da torre mostra a tarefa atual."}]},
+  "binary": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"explaining","text":"Os vetores da segunda onda já estão ordenados. Implante uma busca binária perto do caminho e compare o número de operações."}]},
+  "merge": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"explaining","text":"Agora os dados chegam desordenados e têm muitas consultas. Experimente Merge sort antes de uma busca binária. Se faltar PE, retire um operador que não vai usar."}]},
+  "mixed": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"neutral","text":"Na última onda chegam vetores diferentes. Ordenar para responder uma única consulta pode custar mais do que buscar diretamente."}]},
+  "win": {"pauseBattle":false,"lines":[{"speaker":"Instrutora","expression":"neutral","text":"Confira o total de comparações e as consultas resolvidas. Veja também quantas tarefas foram interrompidas por falta de alcance."}]},
+  "lose": {"pauseBattle":false,"lines":[{"speaker":"Instrutora","expression":"neutral","text":"Alguns vetores passaram sem terminar as consultas. Reveja o alcance e a compatibilidade dos operadores antes de tentar novamente."}]}
+}
+;
+// Cada yield corresponde a uma comparação entre chaves. Não mede tempo de CPU.
+function* linearSearch(values, key) {
+  for (let i = 0; i < values.length; i++) {
+    yield { indices: [i], key };
+    if (values[i] === key) return i;
+  }
+  return -1;
+}
+function* binarySearch(values, key) {
+  let lo = 0, hi = values.length - 1;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    yield { indices: [mid], key };
+    if (values[mid] === key) return mid;
+    if (values[mid] < key) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return -1;
+}
+function* mergeSort(input) {
+  const values = [...input];
+  const aux = new Array(values.length);
+  function* sort(lo, hi) {
+    if (hi - lo <= 1) return;
+    const mid = Math.floor((lo + hi) / 2);
+    yield* sort(lo, mid);
+    yield* sort(mid, hi);
+    let i = lo, j = mid, k = lo;
+    while (i < mid && j < hi) {
+      yield { indices: [i, j], key: null };
+      aux[k++] = values[i] <= values[j] ? values[i++] : values[j++];
+    }
+    while (i < mid) aux[k++] = values[i++];
+    while (j < hi) aux[k++] = values[j++];
+    for (k = lo; k < hi; k++) values[k] = aux[k];
+  }
+  yield* sort(0, values.length);
+  return values;
+}
+function runAlgorithm(generator) {
+  let comparisons = 0, step = generator.next();
+  while (!step.done) { comparisons++; step = generator.next(); }
+  return { result: step.value, comparisons };
+}
+
+const COLS = 12, ROWS = 7;
+const PATH = [[0,3],[1,3],[2,3],[3,3],[4,3],[4,2],[4,1],[5,1],[6,1],[7,1],[8,1],[8,2],[8,3],[8,4],[9,4],[10,4],[11,4]];
+const pathKeys = new Set(PATH.map(([x,z])=>`${x},${z}`));
+const tileType = (x,z) => x<0||x>=COLS||z<0||z>=ROWS ? 'void' : pathKeys.has(`${x},${z}`) ? 'path' : (x===0||x===COLS-1||z===0||z===ROWS-1) ? 'blocked' : 'deploy';
+const OPERATORS = {
+  linear: {name:'Busca linear', short:'BL', cost:7, rate:42, range:2.4, color:'#e0ad69', complexity:'O(n)', note:'Aceita qualquer vetor. Boa para poucas consultas.'},
+  binary: {name:'Busca binária', short:'BB', cost:10, rate:42, range:2.4, color:'#78b9f3', complexity:'O(log n)', note:'Só atende vetores ordenados.'},
+  merge: {name:'Merge sort', short:'MS', cost:11, rate:110, range:2.65, color:'#79c6a1', complexity:'O(n log n)', note:'Ordena o vetor uma vez. Não resolve consultas.'}
+};
+// Velocidade em células/s. Cada item da onda gera um inimigo.
+const WAVES = [
+  {title:'Primeiras consultas', hint:'Vetores pequenos, sem ordem. Uma busca linear basta.', groups:[{count:5,n:12,q:2,sorted:false,speed:.68,interval:1.7}]},
+  {title:'Dados ordenados', hint:'A busca binária precisa de menos comparações nestes vetores.', groups:[{count:6,n:64,q:8,sorted:true,speed:.72,interval:1.8}]},
+  {title:'Reutilização', hint:'Muitas consultas no mesmo vetor. Ordenar uma vez pode compensar.', groups:[{count:5,n:64,q:24,sorted:false,speed:.54,interval:3.0}]},
+  {title:'Carga mista', hint:'Observe a ordem e a quantidade de consultas. Nem todo vetor precisa ser ordenado.', groups:[{count:3,n:32,q:1,sorted:false,speed:.85,interval:1.4},{count:3,n:128,q:12,sorted:true,speed:.67,interval:2},{count:3,n:64,q:24,sorted:false,speed:.52,interval:3}]}
+];
+function makeWave(index) {
+  let at=0; const list=[];
+  for (const g of WAVES[index].groups) for(let i=0;i<g.count;i++){list.push({...g,at});at+=g.interval;}
+  return list;
+}
+
+
+
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};}
+class Game {
+  constructor(){this.reset();}
+  reset(){this.dp=22;this.hp=5;this.wave=0;this.phase='prep';this.operators=[];this.enemies=[];this.nextId=1;this.queue=[];this.elapsed=0;this.income=0;this.stats={spawned:0,resolved:0,escaped:0,queries:0,comparisons:0,sorts:0,baseline:0,byType:{linear:0,binary:0,merge:0},aborted:0};this.events=[];this.assignment=0;this.effects=[];this.clock=0;this.log('Escolha um operador e uma célula de implantação.');}
+  log(message){this.events.unshift(message);this.events=this.events.slice(0,7);}
+  deploy(type,x,z){const config=OPERATORS[type];if(!config||!['prep','running'].includes(this.phase)||tileType(x,z)!=='deploy'||this.operators.some(o=>o.x===x&&o.z===z)||this.dp<config.cost||this.operators.length>=6)return false;this.dp-=config.cost;this.operators.push({id:this.nextId++,type,x,z,job:null,credit:0,comparisons:0,completed:0,assigned:0});this.log(`${config.name} implantado em ${x+1}, ${z+1}.`);return true;}
+  remove(id){if(!['prep','running'].includes(this.phase))return false;const o=this.operators.find(o=>o.id===id);if(!o)return false;this.release(o,true);this.dp+=Math.floor(OPERATORS[o.type].cost/2);this.operators=this.operators.filter(a=>a!==o);this.log('Operador retirado.');return true;}
+  start(){if(this.phase!=='prep')return false;this.queue=makeWave(this.wave);this.elapsed=0;this.phase='running';this.log(`Onda ${this.wave+1} iniciada.`);return true;}
+  spawn(spec){const id=this.nextId++;const random=rng(id*541+this.wave*917);const values=Array.from({length:spec.n},(_,i)=>10+i*3);if(!spec.sorted)for(let i=values.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[values[i],values[j]]=[values[j],values[i]];}const keys=Array.from({length:spec.q},()=>random()<.15?-1:values[Math.floor(random()*values.length)]);const original=[...values];const baseline=keys.map(key=>runAlgorithm(linearSearch(original,key)).comparisons);this.enemies.push({id,x:PATH[0][0],z:PATH[0][1],distance:0,speed:spec.speed,values,keys,total:keys.length,sorted:spec.sorted,lock:null,baseline,comparisons:0,last:null});this.stats.spawned++;}
+  release(op,aborted=false){if(!op.job)return;const e=this.enemies.find(e=>e.id===op.job.enemyId);if(e&&e.lock===op.id)e.lock=null;if(aborted){this.stats.aborted++;if(e)e.last=null;}op.job=null;op.credit=0;}
+  compatible(op,e){return e.keys.length>0 && (op.type==='merge'?!e.sorted:op.type==='binary'?e.sorted:true);}
+  inRange(op,e){return dist(op,e)<=OPERATORS[op.type].range;}
+  eligible(op,e){return !e.lock && this.inRange(op,e) && this.compatible(op,e);}
+  status(op){
+    if(op.job)return op.type==='merge'?'sorting':'processing';
+    const near=this.enemies.filter(e=>this.inRange(op,e));
+    if(!near.length)return 'waiting';
+    const compatible=near.filter(e=>this.compatible(op,e));
+    if(!compatible.length)return 'incompatible';
+    if(compatible.every(e=>e.lock!==null))return 'occupied';
+    return 'ready';
+  }
+  acquire(op){const targets=this.enemies.filter(e=>this.eligible(op,e)).sort((a,b)=>b.distance-a.distance);const e=targets[0];if(!e)return;const kind=op.type;const factory=()=>kind==='merge'?mergeSort(e.values):kind==='linear'?linearSearch(e.values,e.keys[0]):binarySearch(e.values,e.keys[0]);const gen=factory();op.job={enemyId:e.id,gen,step:gen.next(),comparisons:0,total:runAlgorithm(factory()).comparisons};op.assigned=++this.assignment;e.lock=op.id;}
+  process(op,dt){let e=this.enemies.find(e=>e.id===op.job?.enemyId);if(op.job&&(!e||dist(op,e)>OPERATORS[op.type].range)){this.release(op,!!e);e=null;}if(!op.job){op.credit=0;return;}op.credit+=OPERATORS[op.type].rate*dt;
+    // Orçamento de comparações, independente da taxa de quadros.
+    while(op.job&&op.credit>=1){const job=op.job;e=this.enemies.find(e=>e.id===job.enemyId);if(!e){this.release(op);break;}if(!job.step.done){op.credit--;job.comparisons++;op.comparisons++;e.comparisons++;this.stats.comparisons++;this.stats.byType[op.type]++;e.last=job.step.value;job.step=job.gen.next();}if(job.step.done){if(op.type==='merge'){e.values=job.step.value;e.sorted=true;this.stats.sorts++;this.log(`Vetor #${e.id} ordenado (${job.comparisons} comparações).`);}else{e.keys.shift();this.stats.queries++;this.stats.baseline+=e.baseline.shift();if(!e.keys.length){this.stats.resolved++;this.dp+=2;this.log(`Vetor #${e.id} resolvido (+2 PE).`);this.enemies=this.enemies.filter(a=>a!==e);}}op.completed++;this.effects.push({x:e.x,z:e.z,type:op.type,until:this.clock+.45});const credit=op.credit;this.release(op);op.credit=Math.min(credit,1);}}
+  }
+  tick(dt){if(this.phase!=='running')return;this.clock+=dt;this.effects=this.effects.filter(e=>e.until>this.clock);this.elapsed+=dt;this.income+=dt;while(this.income>=2.5){this.income-=2.5;this.dp++;}while(this.queue.length&&this.queue[0].at<=this.elapsed)this.spawn(this.queue.shift());
+    for(const e of [...this.enemies]){e.distance+=e.speed*dt;if(e.distance>=PATH.length-1){const op=this.operators.find(o=>o.id===e.lock);if(op)this.release(op,true);this.enemies=this.enemies.filter(a=>a!==e);this.hp--;this.stats.escaped++;this.log(`Vetor #${e.id} passou. Integridade: ${Math.max(0,this.hp)}.`);if(this.hp<=0){this.hp=0;this.phase='lost';for(const o of this.operators)this.release(o);this.effects=[];return;}continue;}const i=Math.floor(e.distance),t=e.distance-i;const a=PATH[i],b=PATH[i+1];e.x=a[0]+(b[0]-a[0])*t;e.z=a[1]+(b[1]-a[1])*t;}
+    // Libera tarefas fora do alcance antes da distribuição. Ordenadores têm
+    // prioridade; binárias precedem lineares em dados compatíveis. Dentro de
+    // cada classe, quem está há mais tempo sem receber um alvo vem primeiro.
+    for(const op of this.operators){const e=this.enemies.find(e=>e.id===op.job?.enemyId);if(op.job&&(!e||!this.inRange(op,e)))this.release(op,!!e);}
+    const priority={merge:0,binary:1,linear:2};
+    for(const op of [...this.operators].sort((a,b)=>priority[a.type]-priority[b.type]||a.assigned-b.assigned||a.id-b.id))if(!op.job)this.acquire(op);
+    // Não readquire no mesmo tick: outras torres terão chance na próxima distribuição.
+    for(const op of this.operators)this.process(op,dt);
+    if(!this.queue.length&&!this.enemies.length){this.effects=[];if(this.wave===WAVES.length-1){this.phase='won';this.log('Fase concluída.');}else{this.wave++;this.phase='prep';this.dp+=6;this.log('Onda concluída. +6 PE.');}}
+  }
+}
+
+
+// Renderizador de prévia offline. Não depende do PlayCanvas nem altera as regras.
+function create2D(canvas,game){
+  const ctx=canvas.getContext('2d'); let w=0,h=0,s=1,ox=0,oy=0;
+  function project(x,z){return [ox+x*s,oy+z*s*.78];}
+  function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;const dw=Math.round(w*dpr),dh=Math.round(h*dpr);if(canvas.width!==dw||canvas.height!==dh){canvas.width=dw;canvas.height=dh;}ctx.setTransform(dpr,0,0,dpr,0,0);s=Math.min((w-38)/(COLS+.1),(h-55)/((ROWS+.1)*.78));ox=(w-(COLS-1)*s)/2;oy=(h-(ROWS-1)*s*.78)/2;}
+  function polygon(points,fill,stroke){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
+  function box(x,z,color,height=.12,scale=.93){const [px,py]=project(x,z),a=s*scale/2,b=s*.78*scale/2,dy=s*height;polygon([[px-a,py-b],[px+a,py-b],[px+a,py+b],[px-a,py+b]],color,'#141d20');polygon([[px-a,py+b],[px+a,py+b],[px+a,py+b+dy],[px-a,py+b+dy]],'#243035','#141d20');}
+  function text(x,y,value,size=10,color='#dfe8e0'){ctx.fillStyle=color;ctx.font=`600 ${size}px system-ui`;ctx.textAlign='center';ctx.fillText(value,x,y);}
+  function draw(selected,hover,inspect){resize();ctx.fillStyle='#10191e';ctx.fillRect(0,0,w,h);const focus=selected&&hover&&tileType(hover.x,hover.z)==='deploy'?{...hover,type:selected}:game.operators.find(o=>inspect?.kind==='operator'&&o.id===inspect.id);for(let z=0;z<ROWS;z++)for(let x=0;x<COLS;x++){const type=tileType(x,z),p=PATH.findIndex(v=>v[0]===x&&v[1]===z);let c=type==='blocked'?'#273238':type==='path'?'#535e64':'#344c43';if(p===0)c='#925750';if(p===PATH.length-1)c='#426c94';if(focus&&Math.hypot(x-focus.x,z-focus.z)<=OPERATORS[focus.type].range&&type==='path')c='#6c876d';box(x,z,c);const [px,py]=project(x,z);if(type==='deploy'&&s>22){ctx.strokeStyle='#779789';ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(px-3,py);ctx.lineTo(px+3,py);ctx.moveTo(px,py-3);ctx.lineTo(px,py+3);ctx.stroke();ctx.globalAlpha=1;}if(p===0||p===PATH.length-1)text(px,py+3,p===0?'IN':'OUT',Math.max(8,s*.20));else if(p>=0&&p<PATH.length-1){const [nx,nz]=PATH[p+1];text(px,py+4,nx>x?'›':nx<x?'‹':nz>z?'⌄':'⌃',s*.28,'#b0b9b8');}}
+    if(hover&&selected&&tileType(hover.x,hover.z)==='deploy'){const [px,py]=project(hover.x,hover.z);ctx.strokeStyle='#d4ebbf';ctx.lineWidth=2;ctx.strokeRect(px-s*.46,py-s*.35,s*.92,s*.70);}
+    for(const o of game.operators){const [px,py]=project(o.x,o.z),c=OPERATORS[o.type].color;ctx.fillStyle='#10191eaa';ctx.beginPath();ctx.ellipse(px,py+s*.15,s*.32,s*.15,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#2a383d';ctx.strokeStyle=c;ctx.lineWidth=2;ctx.fillRect(px-s*.29,py-s*.50,s*.58,s*.60);ctx.strokeRect(px-s*.29,py-s*.50,s*.58,s*.60);ctx.fillStyle=c;ctx.fillRect(px-s*.22,py-s*.42,s*.44,s*.11);text(px,py-s*.08,OPERATORS[o.type].short,s*.22,c);const colors={processing:'#79c6a1',sorting:'#78b9f3',incompatible:'#e0ad69',occupied:'#c88770',waiting:'#89939e',ready:'#d6e3dc'};ctx.fillStyle=colors[game.status(o)];ctx.beginPath();ctx.arc(px+s*.30,py-s*.48,4,0,Math.PI*2);ctx.fill();if(o.job){ctx.fillStyle='#11191d';ctx.fillRect(px-s*.30,py-s*.61,s*.60,4);ctx.fillStyle=c;ctx.fillRect(px-s*.30,py-s*.61,s*.60*(o.job.total?o.job.comparisons/o.job.total:1),4);}if(o.job){const e=game.enemies.find(e=>e.id===o.job.enemyId);if(e){const [ex,ez]=project(e.x,e.z);ctx.strokeStyle=c;ctx.globalAlpha=.65;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px,py-s*.28);ctx.lineTo(ex,ez-s*.16);ctx.stroke();ctx.globalAlpha=1;}}}
+    for(const fx of game.effects){const [x,y]=project(fx.x,fx.z);ctx.strokeStyle=OPERATORS[fx.type].color;ctx.globalAlpha=Math.max(0,(fx.until-game.clock)/.45);ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y,s*.5,s*.3,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;}
+    for(const e of game.enemies){const [px,py]=project(e.x,e.z),c=e.sorted?'#76b9d2':'#c27a76';ctx.fillStyle='#10191e99';ctx.beginPath();ctx.ellipse(px,py+s*.12,s*.28,s*.13,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=c;ctx.fillRect(px-s*.23,py-s*.34,s*.46,s*.43);ctx.strokeStyle=inspect?.kind==='enemy'&&inspect.id===e.id?'#fff':'#222d32';ctx.lineWidth=1.5;ctx.strokeRect(px-s*.23,py-s*.34,s*.46,s*.43);ctx.fillStyle='#11191d';ctx.fillRect(px-s*.25,py-s*.45,s*.50,4);ctx.fillStyle='#cae7ac';ctx.fillRect(px-s*.25,py-s*.45,s*.50*e.keys.length/e.total,4);text(px,py-s*.06,String(e.keys.length),Math.max(8,s*.19),'#11191d');}
+  }
+  function pick(clientX,clientY){const r=canvas.getBoundingClientRect(),x=clientX-r.left,y=clientY-r.top;const enemies=game.enemies.map(e=>{const [px,py]=project(e.x,e.z);return {e,d:Math.hypot(px-x,py-s*.12-y)};}).sort((a,b)=>a.d-b.d);const enemy=enemies[0]?.d<s*.35?enemies[0].e:null;return {x:Math.round((x-ox)/s),z:Math.round((y-oy)/(s*.78)),enemy};}
+  return {draw,pick,label:'Prévia offline · Canvas 2D'};
+}
+
+// Controlador sem dependências do DOM ou da engine.
+class Dialogue {
+  constructor(scenes){this.scenes=scenes;this.history=[];this.active=null;this.index=0;this.visible=0;}
+  open(id){if(this.active||!this.scenes[id]?.lines.length)return false;this.active=this.scenes[id];this.index=0;this.visible=0;this.record();return true;}
+  get line(){return this.active?.lines[this.index];}
+  get text(){return this.line?.text.slice(0,Math.floor(this.visible))||'';}
+  get complete(){return !!this.line&&this.visible>=this.line.text.length;}
+  get blocking(){return !!this.active?.pauseBattle;}
+  record(){this.history.push({...this.line});}
+  tick(dt,rate){if(this.line)this.visible=Math.min(this.line.text.length,this.visible+dt*rate);}
+  advance(){if(!this.line)return;if(!this.complete){this.visible=this.line.text.length;return;}if(++this.index>=this.active.lines.length)this.close();else{this.visible=0;this.record();}}
+  close(){this.active=null;this.index=0;this.visible=0;}
+  reset(){this.close();this.history=[];}
+}
+
+// Tutorial por ações observáveis. As implantações são sugestões, nunca bloqueiam o início de uma onda.
+class Tutorial {
+  constructor(){this.reset(false);}
+  reset(enabled){this.enabled=enabled;this.stage=enabled?'deploy':'off';this.seen=new Set();this.hold=false;}
+  begin(){return this.enabled?'intro':null;}
+  action(kind,value,game){if(!this.enabled)return null;
+    if(this.stage==='deploy'&&kind==='deploy'&&value==='linear'){this.stage='start';return 'placed';}
+    if(this.stage==='start'&&kind==='start'){this.stage='spawn';}
+    if(this.stage==='deploy'&&kind==='start'){this.stage='spawn';}
+    if(this.stage==='inspect'&&kind==='inspect'&&value==='enemy'){this.stage='wave2';this.hold=false;return 'inspected';}
+    if(this.stage==='binary'&&kind==='deploy'&&value==='binary')this.stage='wave3';
+    if(this.stage==='merge'&&kind==='deploy'&&value==='merge')this.stage='wave4';
+    return null;
+  }
+  check(game){if(!this.enabled)return null;
+    if(game.phase==='running'&&game.wave===0&&this.stage==='spawn'&&game.enemies.length){this.stage='inspect';this.hold=true;return 'inspect';}
+    if(game.phase==='prep'&&game.wave>0&&!this.seen.has(game.wave)){this.seen.add(game.wave);this.hold=false;this.stage=['','binary','merge','mixed'][game.wave];return ['','binary','merge','mixed'][game.wave];}
+    if(['won','lost'].includes(game.phase)&&this.stage!=='end'){this.hold=false;this.stage='end';return game.phase==='won'?'win':'lose';}
+    return null;
+  }
+  skip(){this.hold=false;this.enabled=false;this.stage='off';}
+  get instruction(){return ({deploy:'Implante uma busca linear.',start:'Inicie a primeira onda.',inspect:'Clique em um vetor no tabuleiro para continuar.',binary:'Experimente implantar uma busca binária.',merge:'Experimente implantar Merge sort.'})[this.stage]||'';}
+}
+
+// Música e efeitos usam HTMLAudioElement nos dois renderizadores. Arquivos ausentes são opcionais.
+class AudioManager {
+  constructor(base='./assets/audio/'){this.base=base;this.music=null;this.track=null;this.unlocked=false;this.musicVolume=.45;this.sfxVolume=.65;this.missing=new Set();this.transition=0;this.effects=new Set();}
+  unlock(){this.unlocked=true;if(this.music)this.music.play().catch(()=>{});}
+  make(path){if(this.missing.has(path))return null;const audio=new Audio(this.base+path);audio.preload='none';audio.addEventListener('error',()=>this.missing.add(path),{once:true});return audio;}
+  setVolumes(music,sfx){this.musicVolume=music;this.sfxVolume=sfx;if(this.music)this.music.volume=music;for(const a of this.effects)a.volume=sfx;}
+  playMusic(track){if(track===this.track)return;this.track=track;const old=this.music;const seq=++this.transition;this.music=null;
+    if(old){const start=old.volume;const time=performance.now();const fade=()=>{const f=Math.min(1,(performance.now()-time)/300);old.volume=start*(1-f);if(f<1)requestAnimationFrame(fade);else{old.pause();old.removeAttribute('src');old.load();}};fade();}
+    if(!track)return;const a=this.make(`music/${track}.ogg`);if(!a)return;this.music=a;a.loop=true;a.volume=0;if(this.unlocked)a.play().catch(()=>{});const time=performance.now();const fade=()=>{if(seq!==this.transition)return;const f=Math.min(1,(performance.now()-time)/400);a.volume=this.musicVolume*f;if(f<1)requestAnimationFrame(fade);};fade();
+  }
+  play(name){if(!this.unlocked||this.sfxVolume===0||this.effects.size>=8)return;const a=this.make(`sfx/${name}.wav`);if(!a)return;this.effects.add(a);a.volume=this.sfxVolume;const done=()=>this.effects.delete(a);a.addEventListener('ended',done,{once:true});a.addEventListener('error',done,{once:true});a.play().catch(done);}
+}
+
+const DEFAULTS={music:.45,sfx:.65,textSpeed:45,hints:true,trained:false};
+function readPreferences(storage){try{const raw=JSON.parse(storage?.getItem('code-defender.preferences.v2')||'{}');return {...DEFAULTS,music:Number.isFinite(raw.music)?Math.max(0,Math.min(1,raw.music)):DEFAULTS.music,sfx:Number.isFinite(raw.sfx)?Math.max(0,Math.min(1,raw.sfx)):DEFAULTS.sfx,textSpeed:[25,45,85,10000].includes(raw.textSpeed)?raw.textSpeed:45,hints:typeof raw.hints==='boolean'?raw.hints:true,trained:raw.trained===true};}catch{return {...DEFAULTS};}}
+function savePreferences(storage,prefs){try{storage?.setItem('code-defender.preferences.v2',JSON.stringify(prefs));}catch{/* private browsing or local file */}}
+
+
+
+
+
+
+
+
+
+const $=id=>document.getElementById(id),game=new Game();
+let canvas=$('gameCanvas'),renderer,selected=null,hover=null,inspect=null,paused=false,speed=1;
+const dialogue=new Dialogue(scenes),tutorial=new Tutorial(),audio=new AudioManager();
+let storage;try{storage=window.localStorage;}catch{}const prefs=readPreferences(storage);
+let screen='menu',modal=null,confirmAction=null,tipUntil=0,lastTip=-100,seenTips=new Set(),lastStats={queries:0,sorts:0,escaped:0,assignment:0},guided=false,lastProcessSound=-1000;
+const states={processing:['Processando','#79c6a1','Executando a busca.'],sorting:['Ordenando','#78b9f3','A ordem muda quando a tarefa termina.'],incompatible:['Incompatível','#e0ad69','Nenhum vetor no alcance é compatível com este algoritmo.'],occupied:['Alvo ocupado','#c88770','Outro operador está processando os vetores compatíveis.'],waiting:['Aguardando','#89939e','Nenhum vetor dentro do alcance.'],ready:['Disponível','#d6e3dc','Aguardando a distribuição de alvos.']};
+const number=n=>n.toLocaleString('pt-BR');
+const cards=Object.entries(OPERATORS).map(([type,op],i)=>{const b=document.createElement('button');b.className='op-card';b.dataset.type=type;b.innerHTML=`<span class="op-icon" style="color:${op.color}">${op.short}</span><span><span class="op-name">${op.name}</span><span class="op-meta">${op.complexity} · ${op.rate} comp./s</span></span><span class="cost">${op.cost}</span>`;b.title=`${i+1} · ${op.note}`;b.addEventListener('click',()=>select(type));$('cards').append(b);return b;});
+function select(type){if(blockInput())return;audio.play("click");selected=selected===type?null:type;inspect=null;updateUI();}
+function reset(){game.reset();dialogue.reset();tutorial.reset(guided);lastStats={queries:0,sorts:0,escaped:0,assignment:0};lastProcessSound=-1000;seenTips.clear();lastTip=-100;hideTip();selected=null;hover=null;inspect=null;paused=false;speed=1;last=0;acc=0;updateUI();showScene(tutorial.begin());updateMusic();}
+function start(){if(blockInput()||tutorial.hold)return;if(game.start()){paused=false;selected=null;showScene(tutorial.action("start",null,game));audio.play("click");updateUI();}}
+function togglePause(){if(blockInput()||tutorial.hold)return;if(game.phase==='running'){paused=!paused;updateUI();}}
+$('start').onclick=start;$('pause').onclick=togglePause;$('speed').onclick=()=>{if(!blockInput()){speed=speed===1?2:speed===2?4:1;updateUI();}};$('reset').onclick=()=>confirm('Reiniciar a partida? O progresso atual será perdido.',reset);$('remove').onclick=()=>{if(!blockInput()&&inspect?.kind==='operator'){game.remove(inspect.id);inspect=null;updateUI();}};
+window.addEventListener('keydown',e=>{if(e.repeat)return;if(modal){if(e.key==='Escape'){e.preventDefault();closeModal();}return;}if(dialogue.active){if(e.key==='Enter'){e.preventDefault();advanceDialogue();}else if(e.key==='Escape'){e.preventDefault();closeDialogue();}return;}if(screen!=='battle'||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.target.tagName==='BUTTON'&&e.code==='Space')return;if(['1','2','3'].includes(e.key))select(Object.keys(OPERATORS)[Number(e.key)-1]);if(e.key==='Escape'){selected=null;inspect=null;updateUI();}if(e.code==='Space'){e.preventDefault();if(game.phase==='prep')start();else togglePause();}});
+function bindCanvas(){canvas.addEventListener('pointermove',e=>{hover=renderer.pick(e.clientX,e.clientY);});canvas.addEventListener('pointerleave',()=>{hover=null;});canvas.addEventListener('click',e=>{if(blockInput())return;const p=renderer.pick(e.clientX,e.clientY),op=game.operators.find(o=>o.x===p.x&&o.z===p.z);if(selected&&!tutorial.hold&&tileType(p.x,p.z)==='deploy'&&!op){if(!game.deploy(selected,p.x,p.z))game.log('Implantação indisponível: confira PE e limite de operadores.');else{inspect={kind:'operator',id:game.operators.at(-1).id};const type=selected;selected=null;audio.play('deploy');showScene(tutorial.action('deploy',type,game));}}else if(p.enemy){inspect={kind:'enemy',id:p.enemy.id};selected=null;showScene(tutorial.action('inspect','enemy',game));}else if(op){inspect={kind:'operator',id:op.id};selected=null;}else if(!selected){inspect=null;}updateUI();});}
+function detailGrid(pairs){return `<div class="detail-grid">${pairs.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;}
+function updateInspect(){const target=inspect?.kind==='enemy'?game.enemies.find(e=>e.id===inspect.id):game.operators.find(o=>inspect?.kind==='operator'&&o.id===inspect.id);$('remove').hidden=true;if(!target){if(inspect)inspect=null;$('inspectTitle').textContent=selected?OPERATORS[selected].name:'Inspecionar';$('inspectBody').innerHTML=selected?`${OPERATORS[selected].note}${detailGrid([['Custo',`${OPERATORS[selected].cost} PE`],['Alcance',`${OPERATORS[selected].range} células`]])}`:'Clique em um vetor ou operador no tabuleiro para ver seus dados.';return;}
+ if(inspect.kind==='enemy'){const e=target;$('inspectTitle').textContent=`Vetor #${e.id}`;const op=game.operators.find(o=>o.id===e.lock);const actual=e.values.slice(0,32);const job=op?.job;$('inspectBody').innerHTML=detailGrid([['Elementos',e.values.length],['Estado',e.sorted?'Ordenado':'Desordenado'],['Consultas',`${e.keys.length} / ${e.total}`],['Comparações',number(e.comparisons)]])+`<div class="progress"><i style="width:${100*(1-e.keys.length/e.total)}%"></i></div><p class="tiny" style="margin-top:8px">Chave atual: <b>${e.keys[0]??'—'}</b> · ${op?OPERATORS[op.type].name:'Aguardando'}</p>${job?taskProgress(job,op.type):''}<div class="vector">${actual.map((v,i)=>`<span class="${e.last?.key!==null&&e.last?.indices?.includes(i)?'current':v===e.keys[0]?'target':''}">${v}</span>`).join('')}${e.values.length>32?'<span>…</span>':''}</div>`;}else{const o=target,c=OPERATORS[o.type];$('inspectTitle').textContent=c.name;$('inspectBody').innerHTML=`${c.note}${detailGrid([['Complexidade',c.complexity],['Comparações/s',c.rate],['Comparações',number(o.comparisons)],['Tarefas concluídas',o.completed]])}${stateLine(o)}${o.job?taskProgress(o.job,o.type):''}<p class="tiny">${states[game.status(o)][2]}</p>`;$('remove').hidden=!['running','prep'].includes(game.phase);$('remove').textContent=`Retirar (+${Math.floor(c.cost/2)} PE)`;}}
+function taskProgress(job,type){const percent=job.total?Math.min(100,100*job.comparisons/job.total):100;return `<p class="tiny">${type==='merge'?'Ordenação':'Consulta'} · ${job.comparisons}/${job.total} comparações · vetor #${job.enemyId}</p><div class="progress"><i style="width:${percent}%;background:${OPERATORS[type].color}"></i></div>`;}
+function stateLine(op){const [label,color]=states[game.status(op)];return `<div class="state-line"><i class="state-dot" style="--state-color:${color}"></i>${label}</div>`;}
+function updateDeployed(){const root=$('deployed');const signature=game.operators.map(o=>`${o.id}:${game.status(o)}:${inspect?.id===o.id}`).join('|');if(root.dataset.signature===signature)return;root.dataset.signature=signature;root.replaceChildren(...game.operators.map(o=>{const b=document.createElement('button');const [label,color]=states[game.status(o)];b.innerHTML=`<i class="state-dot" style="--state-color:${color}"></i><strong>${OPERATORS[o.type].short} · ${o.x+1}, ${o.z+1}</strong><span>${label}</span>`;b.setAttribute('aria-pressed',String(inspect?.kind==='operator'&&inspect.id===o.id));b.onclick=()=>{if(blockInput())return;inspect={kind:'operator',id:o.id};selected=null;updateUI();};return b;}));}
+function updateUI(){const wave=WAVES[game.wave];$('hp').textContent=`${game.hp} / 5`;$('dp').innerHTML=`${game.dp} <em>PE</em>`;$('wave').textContent=`0${game.wave+1} / 0${WAVES.length}`;$('count').textContent=`${game.operators.length} / 6`;$('ops').textContent=number(game.stats.comparisons);$('phase').textContent=game.phase==='prep'?'PREPARAÇÃO':game.phase==='running'?((paused||tutorial.hold||dialogue.blocking||modal)?'PAUSADO':'EM ANDAMENTO'):game.phase==='won'?'CONCLUÍDO':'ENCERRADO';$('waveTitle').textContent=wave.title;$('hint').textContent=wave.hint;$('groups').textContent=wave.groups.map(g=>`${g.count} × vetor de ${g.n} · ${g.q} consulta(s) · ${g.sorted?'ordenado':'desordenado'}`).join(' | ');$('start').disabled=game.phase!=='prep';$('start').textContent=game.phase==='prep'?`Iniciar onda ${game.wave+1}`:'Onda iniciada';$('pause').disabled=game.phase!=='running';$('pause').textContent=paused?'Continuar':'Pausar';$('pause').disabled=game.phase!=='running'||tutorial.hold;$('speed').textContent=`${speed}×`;for(const b of cards){b.classList.toggle('active',selected===b.dataset.type);b.classList.toggle('unaffordable',game.dp<OPERATORS[b.dataset.type].cost);b.setAttribute('aria-pressed',selected===b.dataset.type?'true':'false');b.disabled=!['prep','running'].includes(game.phase);}$('selection').textContent=selected?`Selecionado: ${OPERATORS[selected].name}. Esc cancela.`:'Selecione um cartão para ver o alcance.';$('log').replaceChildren(...game.events.map(msg=>{const d=document.createElement('div');d.textContent=msg;return d;}));const s=game.stats;$('stats').innerHTML=[['Vetores resolvidos',s.resolved],['Vetores que passaram',s.escaped],['Consultas resolvidas',s.queries],['Vetores ordenados',s.sorts],['Comparações reais',s.comparisons],['Tarefas interrompidas',s.aborted],['Busca linear',s.byType.linear],['Busca binária',s.byType.binary],['Merge sort',s.byType.merge]].map(([k,v])=>`<div><b>${number(v)}</b><small>${k}</small></div>`).join('');updateInspect();updateDeployed();updateTraining();const end=game.phase==='won'||game.phase==='lost';$('result').hidden=!end;if(end&&!$('result').querySelector('button')){$('result').innerHTML=`<div class="eyebrow">RESULTADO</div><h2>${game.phase==='won'?'Fase concluída':'Integridade esgotada'}</h2><p>${s.resolved} vetores resolvidos · ${s.escaped} passaram</p><p>${number(s.comparisons)} comparações executadas</p><div class="result-actions"><button class="primary" id="again">Nova partida</button><button id="endMenu">Menu</button></div>`;$('again').onclick=()=>begin(false);$('endMenu').onclick=returnMenu;}if(!end)$('result').innerHTML='';}
+function blockInput(){return screen!=='battle'||!!modal||!!dialogue.active;}
+function syncInert(){const blocked=!!modal||!!dialogue.active;$('battle').inert=screen!=='battle'||blocked;$('menu').inert=screen!=='menu'||blocked;}
+function showScene(id){if(id&&dialogue.open(id)){renderDialogue();syncInert();$('advanceDialogue').focus();}}
+function renderDialogue(){const line=dialogue.line;$('dialogueOverlay').hidden=!line;if(!line)return;$('speaker').textContent=line.speaker;$('lineCount').textContent=`${dialogue.index+1} / ${dialogue.active.lines.length}`;$('dialogueText').textContent=dialogue.text;$('advanceDialogue').textContent=dialogue.complete?'Avançar':'Completar';}
+function afterDialogue(){renderDialogue();syncInert();updateTraining();if(!dialogue.active&&screen==='battle')$('gameCanvas').focus({preventScroll:true});}
+function advanceDialogue(){dialogue.advance();afterDialogue();}
+function closeDialogue(){dialogue.close();afterDialogue();}
+$('advanceDialogue').onclick=advanceDialogue;$('skipDialogue').onclick=closeDialogue;
+function markTrained(){if(guided&&!prefs.trained){prefs.trained=true;savePreferences(storage,prefs);}}
+function updateTraining(){const instruction=tutorial.instruction;$('trainingBar').hidden=!instruction;$('trainingInstruction').textContent=instruction;}
+$('skipTraining').onclick=()=>{tutorial.skip();markTrained();updateTraining();updateMusic();};
+function hideTip(){$('tipBar').hidden=true;tipUntil=0;}
+$('dismissTip').onclick=hideTip;
+function checkTips(now){if(tipUntil&&now>tipUntil)hideTip();if(!prefs.hints||dialogue.active||tutorial.hold||game.phase!=='running'||game.clock-lastTip<7)return;let id,text;
+  if(game.operators.some(o=>game.status(o)==='incompatible'&&o.type==='binary')){id='binary';text='A busca binária só atende vetores ordenados. Use busca linear ou ordene antes.';}
+  else if(game.operators.some(o=>game.status(o)==='occupied')){id='occupied';text='Cada vetor é processado por uma torre de cada vez. Distribua os operadores ao longo da rota.';}
+  else if(game.stats.aborted){id='range';text='Uma tarefa foi interrompida quando o vetor saiu do alcance. As consultas concluídas continuam válidas.';}
+  else if(game.operators.some(o=>game.status(o)==='incompatible'&&o.type==='merge')){id='merge';text='O ordenador não trabalha em vetores que já estão ordenados.';}
+  if(id&&!seenTips.has(id)){seenTips.add(id);dialogue.history.push({speaker:'Instrutora (dica)',text});lastTip=game.clock;$('tipText').textContent=text;$('tipBar').hidden=false;tipUntil=now+9000;}}
+function updateMusic(){audio.playMusic(screen==='menu'?'menu':['won','lost'].includes(game.phase)?'results':guided&&tutorial.enabled&&game.wave===0?'tutorial':'battle');}
+function audioEvents(){if(game.assignment>lastStats.assignment&&performance.now()-lastProcessSound>500){audio.play('process');lastProcessSound=performance.now();}if(game.stats.queries>lastStats.queries||game.stats.sorts>lastStats.sorts)audio.play('resolved');if(game.stats.escaped>lastStats.escaped)audio.play('warning');lastStats={queries:game.stats.queries,sorts:game.stats.sorts,escaped:game.stats.escaped,assignment:game.assignment};}
+function begin(forceTraining){audio.unlock();guided=forceTraining||!prefs.trained;screen='battle';$('menu').hidden=true;closeModal();reset();syncInert();window.scrollTo(0,0);}
+function returnMenu(){if(screen==='menu')return;dialogue.reset();tutorial.skip();hideTip();screen='menu';$('menu').hidden=false;closeModal();renderDialogue();syncInert();$('menuNote').textContent=prefs.trained?'Treinamento disponível a qualquer momento.':'A primeira partida inclui instruções.';updateMusic();$('playGame').focus();}
+$('playGame').onclick=()=>begin(false);$('trainingGame').onclick=()=>begin(true);$('backMenu').onclick=()=>{if(['won','lost'].includes(game.phase))returnMenu();else confirm('Voltar ao menu? A partida atual será descartada.',returnMenu);};
+function openModal(kind,title){modal=kind;$('modalTitle').textContent=title;for(const name of ['settings','credits','history','confirm'])$(name+'Pane').hidden=name!==kind;$('modal').hidden=false;syncInert();$('closeModal').focus();}
+function closeModal(){modal=null;confirmAction=null;$('modal').hidden=true;syncInert();}
+function confirm(message,action){confirmAction=action;$('confirmMessage').textContent=message;openModal('confirm','Confirmar');}
+$('closeModal').onclick=closeModal;$('cancelConfirm').onclick=closeModal;$('acceptConfirm').onclick=()=>{const action=confirmAction;closeModal();action?.();};
+function updatePreferences(){prefs.music=Number($('musicVolume').value)/100;prefs.sfx=Number($('sfxVolume').value)/100;prefs.textSpeed=Number($('textSpeed').value);prefs.hints=$('hintsEnabled').checked;savePreferences(storage,prefs);audio.setVolumes(prefs.music,prefs.sfx);$('musicValue').textContent=Math.round(prefs.music*100)+'%';$('sfxValue').textContent=Math.round(prefs.sfx*100)+'%';if(!prefs.hints)hideTip();}
+$('musicVolume').value=prefs.music*100;$('sfxVolume').value=prefs.sfx*100;$('textSpeed').value=String(prefs.textSpeed);$('hintsEnabled').checked=prefs.hints;updatePreferences();
+for(const id of ['musicVolume','sfxVolume','textSpeed','hintsEnabled'])$(id).addEventListener('input',updatePreferences);
+$('menuSettings').onclick=$('battleSettings').onclick=()=>openModal('settings','Configurações');$('credits').onclick=()=>openModal('credits','Créditos');$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();$('settingsMessage').textContent='';}catch{$('settingsMessage').textContent='Tela cheia indisponível neste navegador.';}};
+$('showHistory').onclick=()=>{const root=$('dialogueHistory');root.replaceChildren(...dialogue.history.map(line=>{const d=document.createElement('div');d.className='history-entry';const strong=document.createElement('strong'),p=document.createElement('p');strong.textContent=line.speaker;p.textContent=line.text;d.append(strong,p);return d;}));if(!dialogue.history.length)root.textContent='Nenhum diálogo nesta partida.';openModal('history','Histórico de diálogos');};
+document.addEventListener('pointerdown',()=>{if(!audio.unlocked)audio.unlock();},{once:true});document.addEventListener('keydown',()=>{if(!audio.unlocked)audio.unlock();},{once:true});
+let last=0,acc=0,lastUI=0;function frame(t){const dt=last?Math.min(.12,(t-last)/1000):0;last=t;if(dialogue.active&&!modal){dialogue.tick(dt,prefs.textSpeed);renderDialogue();}if(screen==='battle'&&!modal&&!dialogue.blocking&&!tutorial.hold&&!paused&&game.phase==='running'){acc+=dt*speed;while(acc>=1/60&&game.phase==='running'&&!tutorial.hold&&!dialogue.blocking){game.tick(1/60);acc-=1/60;showScene(tutorial.check(game));}}else acc=0;if(screen==='battle'){if(!dialogue.active&&!modal)showScene(tutorial.check(game));if(['won','lost'].includes(game.phase))markTrained();renderer.draw(selected,hover,inspect);checkTips(t);audioEvents();updateMusic();}if(t-lastUI>=125){if(screen==='battle')updateUI();lastUI=t;}requestAnimationFrame(frame);}
+renderer=create2D(canvas,game);$('renderer').textContent=renderer.label;bindCanvas();canvas.tabIndex=0;updateUI();updateMusic();syncInert();requestAnimationFrame(frame);
+
+</script></body></html>

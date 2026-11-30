@@ -1,0 +1,14 @@
+{
+  "intro": {"pauseBattle": true, "lines": [
+    {"speaker":"Instrutora","expression":"neutral","text":"Os vetores entram pela célula vermelha e seguem até a saída azul. Precisamos responder às consultas antes que cheguem lá."},
+    {"speaker":"Instrutora","expression":"explaining","text":"Selecione Busca linear e implante perto do caminho. Cada torre tem alcance e custo em PE."}
+  ]},
+  "placed": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"neutral","text":"O alcance aparece ao selecionar a torre. Inicie a primeira onda quando estiver pronto."}]},
+  "inspect": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"explaining","text":"Clique no primeiro vetor para inspecioná-lo. Ele tem 12 elementos e duas consultas. A comparação destacada muda conforme a busca avança."}]},
+  "inspected": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"neutral","text":"Uma consulta termina mesmo quando a chave não existe. A barra verde mostra quantas consultas ainda faltam; a barra da torre mostra a tarefa atual."}]},
+  "binary": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"explaining","text":"Os vetores da segunda onda já estão ordenados. Implante uma busca binária perto do caminho e compare o número de operações."}]},
+  "merge": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"explaining","text":"Agora os dados chegam desordenados e têm muitas consultas. Experimente Merge sort antes de uma busca binária. Se faltar PE, retire um operador que não vai usar."}]},
+  "mixed": {"pauseBattle":true,"lines":[{"speaker":"Instrutora","expression":"neutral","text":"Na última onda chegam vetores diferentes. Ordenar para responder uma única consulta pode custar mais do que buscar diretamente."}]},
+  "win": {"pauseBattle":false,"lines":[{"speaker":"Instrutora","expression":"neutral","text":"Confira o total de comparações e as consultas resolvidas. Veja também quantas tarefas foram interrompidas por falta de alcance."}]},
+  "lose": {"pauseBattle":false,"lines":[{"speaker":"Instrutora","expression":"neutral","text":"Alguns vetores passaram sem terminar as consultas. Reveja o alcance e a compatibilidade dos operadores antes de tentar novamente."}]}
+}
