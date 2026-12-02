@@ -13,10 +13,11 @@ export function create3D(canvas,game){
   function primitive(name,type,x,y,z,sx,sy,sz,color,parent=app.root){const e=new pc.Entity(name);e.addComponent('render',{type,material:material(color)});e.setLocalScale(sx,sy,sz);e.setLocalPosition(x,y,z);parent.addChild(e);return e;}
   // Textured planes are camera-facing; transparent pixels do not cover the board.
   // Keep a primitive fallback until each pair of textures is ready.
-  const spriteMaterials=new Map();
+  const spriteMaterials=new Map(),textureTasks=[];
+  function loadTexture(url,callback){textureTasks.push(new Promise(resolve=>{const timer=setTimeout(resolve,8000);app.assets.loadFromUrl(url,'texture',(err,asset)=>{try{callback(err,asset);}finally{clearTimeout(timer);resolve();}});}));}
   for(const type of Object.keys(OPERATORS))for(const pose of ['idle','attack']){
     const key=type+'/'+pose;
-    app.assets.loadFromUrl(art(key+'.png'),'texture',(err,asset)=>{
+    loadTexture(art(key+'.png'),(err,asset)=>{
       if(err||!asset?.resource){console.warn('Sprite indisponível:',key,err);return;}
       const m=new pc.StandardMaterial();m.diffuse=new pc.Color(0,0,0);m.emissive=new pc.Color(1,1,1);
       m.emissiveMap=asset.resource;m.opacityMap=asset.resource;m.opacityMapChannel='a';
@@ -24,7 +25,7 @@ export function create3D(canvas,game){
       spriteMaterials.set(key,m);
     });
   }
-  for(const [kind,cfg] of Object.entries(ENEMY_ART))app.assets.loadFromUrl(art('enemies/'+cfg.file),'texture',(err,asset)=>{if(err||!asset?.resource)return;const m=new pc.StandardMaterial();m.diffuse=new pc.Color(0,0,0);m.emissive=new pc.Color(1,1,1);m.emissiveMap=asset.resource;m.opacityMap=asset.resource;m.opacityMapChannel='a';m.blendType=pc.BLEND_NONE;m.alphaTest=.35;m.depthWrite=true;m.cull=pc.CULLFACE_NONE;m.update();spriteMaterials.set('enemy/'+kind,m);});
+  for(const [kind,cfg] of Object.entries(ENEMY_ART))loadTexture(art('enemies/'+cfg.file),(err,asset)=>{if(err||!asset?.resource)return;const m=new pc.StandardMaterial();m.diffuse=new pc.Color(0,0,0);m.emissive=new pc.Color(1,1,1);m.emissiveMap=asset.resource;m.opacityMap=asset.resource;m.opacityMapChannel='a';m.blendType=pc.BLEND_NONE;m.alphaTest=.35;m.depthWrite=true;m.cull=pc.CULLFACE_NONE;m.update();spriteMaterials.set('enemy/'+kind,m);});
   const tileType=(x,z)=>game.tileType(x,z);let tiles=[],mapRoot=null,activePath=null;
   function buildMap(){if(mapRoot)mapRoot.destroy();mapRoot=new pc.Entity('Industrial annex');app.root.addChild(mapRoot);tiles=[];const PATH=game.level.path;activePath=PATH;for(let z=0;z<ROWS;z++)for(let x=0;x<COLS;x++){const type=tileType(x,z),i=PATH.findIndex(p=>p[0]===x&&p[1]===z);const base=i===0?'#925750':i===PATH.length-1?'#426c94':type==='path'?'#535e64':type==='deploy'?'#344c43':'#273238';const e=primitive(`Tile ${x},${z}`,'box',x,-.11,z,.96,.20,.96,base,mapRoot);tiles.push({x,z,type,e,base});if(type==='deploy'){primitive('Cross X','box',x,.005,z,.15,.015,.025,'#779789',mapRoot);primitive('Cross Z','box',x,.006,z,.025,.015,.15,'#779789',mapRoot);}if(i>=0&&i<PATH.length-1){const [nx,nz]=PATH[i+1];const a=primitive('Direction','cone',x,.02,z,.17,.25,.17,'#b5c1bb',mapRoot);a.setEulerAngles(nz>z?90:nz<z?-90:0,0,nx>x?-90:nx<x?90:0);}}
     for(const p of environmentProps(PATH)){if(p.kind==='console'){primitive('Console','box',p.x,.17,p.z,.66,.35,.46,'#48565d',mapRoot);primitive('Display','box',p.x,.36,p.z,.44,.035,.29,'#8bb2bd',mapRoot);}else if(p.kind==='crate'){primitive('Cargo case','box',p.x,.17,p.z,.65,.35,.65,'#787664',mapRoot);primitive('Cargo strap','box',p.x,.35,p.z,.12,.025,.66,'#b49a61',mapRoot);}else{const pipe=primitive('Pipe','cylinder',p.x,.16,p.z,.22,.76,.22,'#7a8b8d',mapRoot);pipe.setEulerAngles(0,0,90);}}
@@ -71,5 +72,5 @@ export function create3D(canvas,game){
     let particleIndex=0;game.effects.forEach((fx,i)=>{let f=flashes[i];if(!f){f=primitive('Completed','cylinder',0,.035,0,1,.045,1,'#cae7ac');flashes.push(f);}f.enabled=true;f.render.material=material(OPERATORS[fx.type].color);f.setPosition(fx.x,.035,fx.z);const t=1-(fx.until-game.clock)/.45,scale=.35+t*.65;f.setLocalScale(scale,.025,scale);for(let j=0;j<(fx.kind==='sorted'||fx.kind==='indexed'?0:fx.kind==='resolved'?9:4);j++){let p=particles[particleIndex];if(!p){p=primitive('Impact particle','sphere',0,0,0,.09,.09,.09,OPERATORS[fx.type].color);particles.push(p);}particleIndex++;p.enabled=true;p.render.material=material(OPERATORS[fx.type].color);const a=j*2.399;p.setPosition(fx.x+Math.cos(a)*t*.65,.25+Math.sin(t*Math.PI)*.5,fx.z+Math.sin(a)*t*.65);const size=.09*(1-t)+.015;p.setLocalScale(size,size,size);}});for(let i=game.effects.length;i<flashes.length;i++)flashes[i].enabled=false;for(let i=particleIndex;i<particles.length;i++)particles[i].enabled=false;
   }
   function pick(clientX,clientY){const r=canvas.getBoundingClientRect(),x=clientX-r.left,y=clientY-r.top;const a=camera.camera.screenToWorld(x,y,camera.camera.nearClip),b=camera.camera.screenToWorld(x,y,camera.camera.farClip),delta=b.clone().sub(a);const t=-a.y/delta.y;const p=a.clone().add(delta.mulScalar(t));let enemy=null,best=Infinity;for(const e of game.enemies){const screen=camera.camera.worldToScreen(new pc.Vec3(e.x,.3,e.z));const d=Math.hypot(screen.x-x,screen.y-y);if(d<Math.max(13,w/32)&&d<best){best=d;enemy=e;}}let operator=null,opBest=Infinity;for(const o of game.operators){const screen=camera.camera.worldToScreen(new pc.Vec3(o.x,.5,o.z));const d=Math.hypot(screen.x-x,screen.y-y);if(d<Math.max(15,w/29)&&d<opBest){opBest=d;operator=o;}}return {x:Math.round(p.x),z:Math.round(p.z),enemy,operator};}
-  resize();app.start();return {draw,pick,label:'PlayCanvas · 3D',destroy:()=>app.destroy()};
+  resize();app.start();return {draw,pick,ready:Promise.all(textureTasks),label:'PlayCanvas · 3D',destroy:()=>app.destroy()};
 }
