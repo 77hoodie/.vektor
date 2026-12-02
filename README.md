@@ -1,4 +1,4 @@
-# .vektor — v0.6.0
+# .vektor — v0.7.0
 Tower defense educacional sobre análise de algoritmos. PlayCanvas standalone, Vite e JavaScript.
 
 ## Executar
@@ -11,7 +11,7 @@ npm test
 npm run build
 ```
 
-Se estiver atualizando a Sprint 05, mantenha `.git`, `node_modules`, `package-lock.json` e o áudio local. As dependências não mudaram. Não é preciso reinstalar. O Vite indica a URL local. `npm run preview` serve o build. `preview.html` é a alternativa Canvas 2D autossuficiente; `?offline` seleciona 2D no Vite. Falha de inicialização 3D também aciona o fallback.
+Se estiver atualizando a Sprint 06, mantenha `.git`, `node_modules`, `package-lock.json` e o áudio local. As dependências não mudaram. Não é preciso reinstalar. O Vite indica a URL local. `npm run preview` serve o build. `preview.html` é a alternativa Canvas 2D autossuficiente; `?offline` seleciona 2D no Vite. Falha de inicialização 3D também aciona o fallback.
 
 ## Jogo
 - Seis operadoras: Lina (linear), Zerone (binária), Maji (merge), Awa (bubble), Komi (insertion), Hyo (hash).
@@ -20,8 +20,14 @@ Se estiver atualizando a Sprint 05, mantenha `.git`, `node_modules`, `package-lo
 - A tabela hash usa encadeamento separado. Seus passos e comparações são métricas separadas. O contador de memória mede gavetas + chaves dos índices concluídos ativos, não bytes.
 - Cenas narrativas em `src/dialogues.json`, com Registros e histórico. Progresso local preservado.
 
+## Sprint 07 — Ensino
+- Seis demonstrações geradas pela execução dos algoritmos: reproduzir, pausar, voltar, avançar, velocidade e busca na linha do tempo.
+- Simulador com entradas de até 64 inteiros, chave, capacidade hash e comparação de consultas.
+- 21 exercícios independentes, dicas progressivas, relatório local e seis práticas de combate exclusivas.
+- Diálogos elevados, controles persistentes, rolagem interna, opção de texto ampliado e avanço automático nas cenas.
+
 ## Áudio
 Coloque as suas faixas em `public/assets/audio/music/` e efeitos em `public/assets/audio/sfx/`. Consulte `public/assets/audio/README.md`. Nenhum áudio é obrigatório.
 
 ## Documentação e validação
-`docs/PROJECT.md` e `docs/PROJECT.pdf` são os documentos internos da revisão 06. `npm test`: 42 testes passaram neste ambiente. A prévia 2D foi exercitada no Chromium com armazenamento simulado. PlayCanvas e Vite não estavam no cache npm; valide a renderização 3D e o build na sua máquina. Balanceamento e textos narrativos provisórios.
+`docs/PROJECT.md` e `docs/PROJECT.pdf` são os documentos internos da revisão 07. `npm test`: 49 testes passaram neste ambiente. A prévia 2D foi exercitada no Chromium com armazenamento simulado. PlayCanvas e Vite não estavam no cache npm; valide a renderização 3D e o build na sua máquina. Balanceamento e textos narrativos provisórios.

@@ -1,7 +1,7 @@
 # .vektor
-Documento interno de desenvolvimento | Revisão 06 | 30/11/2026
+Documento interno de desenvolvimento | Revisão 07 | 02/12/2026
 
-Jogo v0.6.0 (Sprint 06) — Expansão da campanha e do elenco
+Jogo v0.7.0 (Sprint 07) — Consolidação do ensino e da interface
 
 ## 1. Proposta e escopo
 .vektor é um tower defense educacional sobre análise de algoritmos. O jogador posiciona operadoras para processar consultas transportadas por robôs antes que cheguem ao terminal. O tempo de processamento depende do trabalho do algoritmo; o posicionamento, os recursos e o tipo de dados influenciam a estratégia.
@@ -64,7 +64,7 @@ Há 16 cenas (antes/depois de cada operação), editáveis em src/dialogues.json
 Direção de escrita: falas específicas à situação, vocabulário distinto, pouca exposição, conflitos pequenos que tenham motivo e humor ocasional. Evitar contrastes artificiais, slogans, diálogos que repetem a personalidade declarada e jargão sem função. Referências consultadas: Center for Fiction, Tips for Writing Dialogue (https://centerforfiction.org/writing-tools/tips-for-writing-dialogue/); Wikipedia, Signs of AI writing (https://en.wikipedia.org/wiki/Signs_of_AI_writing), como lista de padrões, não detector de autoria.
 
 ## 6. Stack, arquitetura e assets
-PlayCanvas Engine 2.24.2 standalone; Vite ^6.4.0; JavaScript ES Modules; HTML/CSS; Node/npm; node:test. Canvas 2D como prévia alternativa, compartilhando a lógica. Sem dependências novas na Sprint 06.
+PlayCanvas Engine 2.24.2 standalone; Vite ^6.4.0; JavaScript ES Modules; HTML/CSS; Node/npm; node:test. Canvas 2D como prévia alternativa, compartilhando a lógica. Sem dependências novas na Sprint 07.
 
 | Arquivo | Responsabilidade |
 |---|---|
@@ -86,11 +86,23 @@ Arte: doze PNGs fornecidos pela equipe, convertidos em 30 recursos (3 ilustraç�
 Áudio continua opcional, com arquivos em public/assets/audio/music e sfx. Não há faixas incluídas. Os arquivos locais da equipe devem ser preservados ao atualizar.
 
 ## 7. Execução e verificação
-Na pasta do projeto: npm install (somente se necessário), npm run dev, npm test e npm run build. Se já existe node_modules da Sprint 05, não é necessário instalar novamente: não houve mudança nas dependências. Preserve .git, node_modules, package-lock.json e áudio local. preview.html contém a versão Canvas 2D autossuficiente.
+Na pasta do projeto: npm install (somente se necessário), npm run dev, npm test e npm run build. Se já existe node_modules da Sprint 06, não é necessário instalar novamente: não houve mudança nas dependências. Preserve .git, node_modules, package-lock.json e áudio local. preview.html contém a versão Canvas 2D autossuficiente.
 
-Validação nesta revisão: 42 testes node:test aprovados; oito operações vencíveis por planos de implantação simulados; tutorial original vence sem perdas; teste de defesa insuficiente perde para o boss avançado; colisões e contagens de hash, exercícios, salvamento, formação e sprites testados. Na prévia Chromium, com HTML inserido na página e armazenamento local simulado, foram concluídos os três novos laboratórios e testados erros, fichas, seleção de equipe, início da operação, diálogos e registros. A navegação direta foi bloqueada pela política do ambiente. O cache npm não contém PlayCanvas, portanto a execução 3D, o build Vite e a verificação visual de clipping/profundidade dos novos chibis ainda dependem da máquina da equipe. Os três primeiros laboratórios e fundamentos mantêm testes da lógica; a UI dos antigos não foi reexecutada integralmente nesta revisão.
+Validação nesta revisão: 49 testes node:test aprovados (42 anteriores e 7 novos); oito operações e o tutorial permanecem cobertos pelos testes anteriores; seis desafios exclusivos vencíveis sem perda de integridade por planos simulados. O visualizador foi comparado aos geradores reais para resultados, contagens, colisões e chaves ausentes. Na prévia Canvas 2D em Chromium, a interface do laboratório da Awa foi concluída com demonstração, prática, erro e três exercícios extras; relatório e cena narrativa foram conferidos. Caixas de fala e controles testados em 1920×1080, 1600×900, 1366×768, 1280×720, 1366×650, 1024×570 e 390×740. Isso não equivale a testar todos os exercícios em todas as resoluções. A navegação direta file:// é bloqueada pela política do ambiente; testamos o HTML inserido na página. A persistência foi exercitada por testes com armazenamento simulado. O cache npm não contém PlayCanvas, impedindo execução 3D e build Vite.
 
 ## 8. Pendências e histórico
 Pendentes: teste manual do balanceamento dos dois bosses, escalas de Hyo em 3D, ritmo das oito operações, revisão humana dos diálogos, áudio real, polimento de cenário e menu. A economia básica não mudou; o aumento de pressão decorre da carga, velocidade e reforços, além do limite de quatro classes por equipe. Não foram incluídos novos inimigos nem novas imagens de fundo.
 
 Histórico: Rev. 01 — protótipo; Rev. 02 — menu, tutorial, diálogos e feedback; Rev. 03 — sprites, retratos e nome; Rev. 04 — laboratórios e HUD; Rev. 05 — campanha inicial, inimigos e boss; Rev. 06 — seis operadoras, sete laboratórios, oito operações e narrativa.
+
+
+## 9. Sprint 07 — Ampliação do aprendizado
+O percurso mantém as explicações e exercícios guiados das versões anteriores. Os seis laboratórios de habilidades apresentam uma demonstração antes de liberar a prática; o visualizador permanece acessível para revisão. Os fundamentos mantêm sua sequência introdutória. Cada laboratório recebe três exercícios independentes com exemplos diferentes, totalizando 21. As respostas incorretas fornecem dicas progressivas; a resposta correta libera o avanço. Não há penalidade em PE ou notas.
+
+O módulo visualizer.js registra eventos emitidos opcionalmente pelos geradores reais (comparações, intervalos, trocas, divisões, intercalações, deslocamentos e operações de hash). A instrumentação não introduz yields adicionais. O visualizador suporta avanço, retrocesso, reprodução automática, pausa, velocidade, reinício, entradas personalizadas e presets de 8, 16, 32 ou 64 elementos. A busca binária rejeita entradas desordenadas. A tabela hash apresenta gavetas e colisões com capacidade configurável. O painel de comparação executa busca linear, merge + binária e construção/consulta hash sobre a mesma sequência determinística de até 32 chaves. O relatório distingue comparações, passos modelados e memória em gavetas + chaves. Não é benchmark de tempo real.
+
+O módulo learning.js registra tentativas, resolução, acerto inicial e desafios vencidos em chaves localStorage independentes, sem apagar o progresso anterior. Os indicadores não demonstram eficácia pedagógica por si só. As seis práticas de combate têm uma onda cada e equipes específicas; ordenadoras contam com Zerone. Não afetam estrelas da campanha ou treinamento.
+
+Interface: grid responsivo com área de exercícios rolável, navegação reservada, caixas de fala elevadas, faixas angulares com cor da personagem, opção de texto ampliado, avanço automático opcional em cenas narrativas e respeito a prefers-reduced-motion. A HUD e os sprites não foram alterados.
+
+Pendências para o próximo ciclo: balanceamento manual de Hyo e bosses, acabamento de cenário 3D e inimigos, áudio definitivo, revisão narrativa, identidade final do menu, otimização de imagens e teste de produção. Não há novos assets nesta revisão. Avaliação com jogadores leigos é tarefa da equipe: aplicar perguntas equivalentes antes/depois, observar uma escolha inédita de estratégia, anotar dificuldades e registrar resultados sem tratá-los como comprovação científica.

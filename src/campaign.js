@@ -18,3 +18,13 @@ export const CAMPAIGN=[
 ];
 export function mapTile(path,x,z){return x<0||x>=12||z<0||z>=7?'void':path.some(([a,b])=>a===x&&b===z)?'path':x===0||x===11||z===0||z===6?'blocked':'deploy';}
 export function waveQueue(waves,index){let at=0;const list=[];for(const g of waves[index].groups)for(let i=0;i<g.count;i++){list.push({...g,at});at+=g.interval;}return list;}
+// Missões independentes: não alteram estrelas, desbloqueios ou tutorial.
+export const PRACTICE={
+ linear:{dp:14,allowed:['linear'],groups:[light(5)],hint:'Implante Lina perto do caminho e observe as consultas.'},
+ binary:{dp:20,allowed:['binary'],groups:[ordered(5)],hint:'Todos os vetores estão ordenados: Zerone pode pesquisar diretamente.'},
+ merge:{dp:28,allowed:['merge','binary'],groups:[group('cargo',4,48,20,false,.38,4)],hint:'Posicione Maji antes de Zerone para ordenar as cargas.'},
+ bubble:{dp:15,allowed:['bubble','binary'],groups:[group('cargo',4,12,12,false,.42,4)],hint:'Use Awa para ordenar cargas pequenas com poucos PE.'},
+ insertion:{dp:18,allowed:['insertion','binary'],groups:[{...group('cargo',4,48,20,false,.42,4),nearly:true}],hint:'Komi aproveita as poucas inversões; Zerone resolve as consultas.'},
+ hash:{dp:18,allowed:['hash'],groups:[group('cargo',4,16,24,false,.37,4)],hint:'Hyo constrói um índice e o reutiliza para as consultas.'}
+};
+export function practiceLevel(id){const p=PRACTICE[id];if(!p)return TRAINING;return {id:'practice-'+id,name:'Prática · '+id,path:PATH,dp:p.dp,hp:3,allowed:[...p.allowed],waves:[wave('Experimento',p.hint,...p.groups)]};}

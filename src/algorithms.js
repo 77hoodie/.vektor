@@ -1,60 +1,14 @@
-// Cada yield corresponde a uma comparação entre chaves. Não mede tempo de CPU.
-export function* linearSearch(values, key) {
-  for (let i = 0; i < values.length; i++) {
-    yield { indices: [i], key };
-    if (values[i] === key) return i;
-  }
-  return -1;
+// Cada yield corresponde a uma comparação entre chaves (ou passo hash).
+// O observador opcional registra estados sem modificar o custo da batalha.
+export function* linearSearch(values,key,emit){
+ for(let i=0;i<values.length;i++){emit?.({kind:'compare',values:[...values],indices:[i],key});yield {indices:[i],key};if(values[i]===key)return i;}return -1;
 }
-export function* binarySearch(values, key) {
-  let lo = 0, hi = values.length - 1;
-  while (lo <= hi) {
-    const mid = Math.floor((lo + hi) / 2);
-    yield { indices: [mid], key };
-    if (values[mid] === key) return mid;
-    if (values[mid] < key) lo = mid + 1;
-    else hi = mid - 1;
-  }
-  return -1;
-}
-export function* mergeSort(input) {
-  const values = [...input];
-  const aux = new Array(values.length);
-  function* sort(lo, hi) {
-    if (hi - lo <= 1) return;
-    const mid = Math.floor((lo + hi) / 2);
-    yield* sort(lo, mid);
-    yield* sort(mid, hi);
-    let i = lo, j = mid, k = lo;
-    while (i < mid && j < hi) {
-      yield { indices: [i, j], key: null };
-      aux[k++] = values[i] <= values[j] ? values[i++] : values[j++];
-    }
-    while (i < mid) aux[k++] = values[i++];
-    while (j < hi) aux[k++] = values[j++];
-    for (k = lo; k < hi; k++) values[k] = aux[k];
-  }
-  yield* sort(0, values.length);
-  return values;
-}
-export function runAlgorithm(generator) {
-  let comparisons = 0, step = generator.next();
-  while (!step.done) { comparisons++; step = generator.next(); }
-  return { result: step.value, comparisons };
-}
-// Os passos de ordenação correspondem a comparações entre chaves.
-export function* bubbleSort(input) {
- const a=[...input];
- for(let end=a.length-1;end>0;end--){let changed=false;for(let i=0;i<end;i++){yield {indices:[i,i+1],key:null};if(a[i]>a[i+1]){[a[i],a[i+1]]=[a[i+1],a[i]];changed=true;}}if(!changed)break;}return a;
-}
-export function* insertionSort(input) {
- const a=[...input];for(let i=1;i<a.length;i++){const v=a[i];let j=i-1;while(j>=0){yield {indices:[j,i],key:null};if(a[j]<=v)break;a[j+1]=a[j];j--;}a[j+1]=v;}return a;
-}
+export function* binarySearch(values,key,emit){let lo=0,hi=values.length-1;while(lo<=hi){const mid=Math.floor((lo+hi)/2);emit?.({kind:'compare',values:[...values],indices:[mid],key,lo,hi});yield {indices:[mid],key};if(values[mid]===key)return mid;if(values[mid]<key)lo=mid+1;else hi=mid-1;emit?.({kind:'discard',values:[...values],lo,hi,key});}return -1;}
+export function* mergeSort(input,emit){const values=[...input],aux=new Array(values.length);function* sort(lo,hi){if(hi-lo<=1)return;const mid=Math.floor((lo+hi)/2);emit?.({kind:'split',values:[...values],lo,mid,hi});yield* sort(lo,mid);yield* sort(mid,hi);let i=lo,j=mid,k=lo;while(i<mid&&j<hi){emit?.({kind:'compare',values:[...values],indices:[i,j],lo,mid,hi,output:aux.slice(lo,k)});yield {indices:[i,j],key:null};aux[k++]=values[i]<=values[j]?values[i++]:values[j++];emit?.({kind:'append',values:[...values],lo,mid,hi,output:aux.slice(lo,k)});}while(i<mid){aux[k++]=values[i++];emit?.({kind:'append',values:[...values],lo,mid,hi,output:aux.slice(lo,k)});}while(j<hi){aux[k++]=values[j++];emit?.({kind:'append',values:[...values],lo,mid,hi,output:aux.slice(lo,k)});}for(k=lo;k<hi;k++)values[k]=aux[k];emit?.({kind:'merge',values:[...values],lo,mid,hi});}yield* sort(0,values.length);return values;}
+export function runAlgorithm(generator){let comparisons=0,step=generator.next();while(!step.done){comparisons++;step=generator.next();}return {result:step.value,comparisons};}
+export function* bubbleSort(input,emit){const a=[...input];for(let end=a.length-1;end>0;end--){let changed=false;for(let i=0;i<end;i++){emit?.({kind:'compare',values:[...a],indices:[i,i+1],end});yield {indices:[i,i+1],key:null};if(a[i]>a[i+1]){[a[i],a[i+1]]=[a[i+1],a[i]];changed=true;emit?.({kind:'swap',values:[...a],indices:[i,i+1],end});}}emit?.({kind:changed?'pass':'early',values:[...a],end});if(!changed)break;}return a;}
+export function* insertionSort(input,emit){const a=[...input];for(let i=1;i<a.length;i++){const v=a[i];let j=i-1;emit?.({kind:'take',values:[...a],key:v,hole:i,outer:i});while(j>=0){emit?.({kind:'compare',values:[...a],indices:[j],key:v,hole:j+1,outer:i});yield {indices:[j,i],key:null};if(a[j]<=v)break;a[j+1]=a[j];emit?.({kind:'shift',values:[...a],indices:[j,j+1],key:v,hole:j,outer:i});j--;}a[j+1]=v;emit?.({kind:'insert',values:[...a],indices:[j+1],key:v,outer:i});}return a;}
 export const hashIndex=(key,size)=>((key%size)+size)%size;
-// Encadeamento separado. Custo modelado: alocação por bucket, hash, inserção e comparação.
-export function* buildHash(values,capacity=Math.max(1,values.length*2+1)){
- const buckets=[];for(let i=0;i<capacity;i++){yield {operation:'allocate'};buckets.push([]);}
- for(let i=0;i<values.length;i++){const key=values[i];yield {operation:'hash'};const bucket=buckets[hashIndex(key,capacity)];yield {operation:'insert'};bucket.push(key);}return buckets;
-}
-export function* hashSearch(buckets,key){yield {operation:'hash',key};const bucket=buckets[hashIndex(key,buckets.length)];for(const v of bucket){yield {operation:'compare',key};if(v===key)return true;}return false;}
+export function* buildHash(values,capacity=Math.max(1,values.length*2+1),emit){const buckets=[];for(let i=0;i<capacity;i++){yield {operation:'allocate'};buckets.push([]);}emit?.({kind:'allocate',buckets:buckets.map(b=>[...b]),capacity,work:capacity});for(let i=0;i<values.length;i++){const key=values[i],index=hashIndex(key,capacity);emit?.({kind:'hash',key,index,capacity,buckets:buckets.map(b=>[...b]),work:1});yield {operation:'hash'};const bucket=buckets[index];yield {operation:'insert'};bucket.push(key);emit?.({kind:'store',key,index,capacity,buckets:buckets.map(b=>[...b]),work:1});}return buckets;}
+export function* hashSearch(buckets,key,emit){const index=hashIndex(key,buckets.length);emit?.({kind:'hash',key,index,capacity:buckets.length,buckets:buckets.map(b=>[...b]),work:1});yield {operation:'hash',key};const bucket=buckets[index];for(let i=0;i<bucket.length;i++){const v=bucket[i];emit?.({kind:'compare',key,index,probe:i,buckets:buckets.map(b=>[...b]),work:1});yield {operation:'compare',key};if(v===key)return true;}return false;}
 export function measureWork(gen){let steps=0,comparisons=0,s=gen.next();while(!s.done){steps++;if(!s.value.operation||s.value.operation==='compare')comparisons++;s=gen.next();}return {result:s.value,steps,comparisons};}
