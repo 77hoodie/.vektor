@@ -89,7 +89,6 @@ npm run preview
 - [Histórico de desenvolvimento](CHANGELOG.md)
 - [Áudio e créditos](public/assets/audio/README.md)
 
-A versão 1.0.0 é candidata à entrega acadêmica: a validação final em PlayCanvas e com jogadores leigos deve ser realizada pela equipe.
 
 ## Créditos
 
