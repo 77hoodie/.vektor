@@ -1,5 +1,8 @@
 # Histórico de desenvolvimento
 
+## 1.0.1 — Hotfix do menu
+Camadas de arte e gradiente fixas, rolagem isolada na navegação, layout compacto em janelas baixas e enquadramento integral dos wallpapers sem zoom.
+
 ## 1.0.0 — Sprint 10 (candidata à entrega)
 Menu rotativo com seis artes e preferência de fundo fixo; quatro ambientes industriais; drones leves reforçados nas operações comuns; limites de formação e implantação por operação; nomes próprios na HUD; neutralização visual sem impacto na simulação; README ilustrado e declaração de uso de IA. Bosses, treinamento, laboratórios e campanha preservados.
 

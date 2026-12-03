@@ -26,19 +26,19 @@ let motionScreen='',motionPhase='',motionBoss=null,bannerUntil=0;
 const seenInspections=readInspections(storage),loader=createLoader($('loadingScreen'));
 const number=n=>n.toLocaleString('pt-BR');
 
-const wallpaperList=[['linear','key_visual_lina','center'],['binary','promo_zerone','65% center'],['merge','promo_maji','center'],['bubble','promo_awa','center'],['insertion','promo_komi','center'],['hash','promo_hyo','center']];
-let wallpaperIndex=0,wallpaperLayer=0,wallpaperToken=0,wallpaperAt=performance.now();
+const wallpaperList=[['linear','key_visual_lina','center'],['binary','promo_zerone','center'],['merge','promo_maji','center'],['bubble','promo_awa','center'],['insertion','promo_komi','center'],['hash','promo_hyo','center']];
+let wallpaperIndex=0,wallpaperLayer=0,wallpaperToken=0,wallpaperAt=performance.now(),wallpaperCleanup;
 const wallpaperReducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wallpaperLayers=[$('menuArtA'),$('menuArtB')];
 function setWallpaperLayer(layer,index){const entry=wallpaperList[index];layer.style.backgroundImage=`url("${art(illustrationPath(entry[1]))}")`;layer.style.backgroundPosition=entry[2];}
 setWallpaperLayer(wallpaperLayers[0],0);wallpaperLayers[0].classList.add('visible');$('menu').dataset.wallpaper='linear';
-async function refreshWallpaper(advance=false){const token=++wallpaperToken;const index=prefs.wallpaper==='rotate'?(advance?(wallpaperIndex+1)%wallpaperList.length:0):Math.max(0,wallpaperList.findIndex(x=>x[0]===prefs.wallpaper));wallpaperAt=performance.now();if(index===wallpaperIndex)return;const ready=await preloadImage(illustrationPath(wallpaperList[index][1]));if(token!==wallpaperToken||!ready)return;const next=1-wallpaperLayer,front=wallpaperLayers[next],back=wallpaperLayers[wallpaperLayer];front.style.transition='none';front.classList.remove('visible');front.style.zIndex='-1';back.style.zIndex='-2';setWallpaperLayer(front,index);void front.offsetWidth;front.style.transition='';front.classList.add('visible');$('menu').dataset.wallpaper=wallpaperList[index][0];wallpaperLayer=next;wallpaperIndex=index;setTimeout(()=>{if(wallpaperLayer===next)back.classList.remove('visible');},wallpaperReducedMotion()?0:1500);}
+async function refreshWallpaper(advance=false){const token=++wallpaperToken;const index=prefs.wallpaper==='rotate'?(advance?(wallpaperIndex+1)%wallpaperList.length:0):Math.max(0,wallpaperList.findIndex(x=>x[0]===prefs.wallpaper));wallpaperAt=performance.now();if(index===wallpaperIndex)return;const ready=await preloadImage(illustrationPath(wallpaperList[index][1]));if(token!==wallpaperToken||!ready)return;clearTimeout(wallpaperCleanup);const next=1-wallpaperLayer,front=wallpaperLayers[next],back=wallpaperLayers[wallpaperLayer];front.style.transition='none';front.classList.remove('visible');front.style.zIndex='-1';back.style.zIndex='-2';setWallpaperLayer(front,index);void front.offsetWidth;front.style.transition='';front.classList.add('visible');$('menu').dataset.wallpaper=wallpaperList[index][0];wallpaperLayer=next;wallpaperIndex=index;wallpaperCleanup=setTimeout(()=>{if(wallpaperLayer===next){back.style.transition='none';back.classList.remove('visible');}},wallpaperReducedMotion()?0:1500);}
 refreshWallpaper();
 function tickWallpaper(t){if(screen!=='menu'||modal||loader.active||document.hidden){wallpaperAt=t;return;}if(prefs.wallpaper==='rotate'&&!wallpaperReducedMotion()&&t-wallpaperAt>=15000)refreshWallpaper(true);}
 
 $('subScreen').style.setProperty('--lab-bg',`url("${art('backgrounds/laboratory_background.jpg')}")`);
 $("dialogueOverlay").style.setProperty("--story-bg",`url("${art("backgrounds/laboratory_background.jpg")}")`);
-$('menuWordmark').src=art('brand/vektor_wordmark.png');$('menuSymbol').src=art('brand/vektor_symbol.png');$('favicon').href=art('brand/vektor_symbol.png');
+$('menuWordmark').src=art('brand/vektor_wordmark.png');$('favicon').href=art('brand/vektor_symbol.png');
 $('trainingPortrait').src=portrait('explaining');
 $('tipPortrait').src=portrait('concerned');
 const cards=Object.entries(OPERATORS).map(([type,op],i)=>{const b=document.createElement('button');b.className='op-card';b.dataset.type=type;b.innerHTML=`<span class="op-icon" style="color:${op.color}"><img src="${art(type+'/icon.png')}" alt="" /></span><span><span class="op-name">${op.person}</span><span class="op-algorithm">${op.name}</span></span><span class="cost">${op.cost}</span>`;b.title=`${i+1} · ${op.note}`;b.addEventListener('click',()=>select(type));$('cards').append(b);return b;});

@@ -60,3 +60,25 @@
 @media(max-width:1000px),(max-height:720px){.op-card{height:86px}.op-name{font-size:11px}.op-algorithm{font-size:9px}}
 @media(max-width:650px){.menu-shade{background:linear-gradient(90deg,#0e171feb,#0e171f9c 62%,#0e171f35)}}
 @media(prefers-reduced-motion:reduce){.menu-art,.menu-art.visible{transform:none!important;transition:none!important}}
+
+/* 1.0.1 — menu: only the controls scroll, never the wallpaper or shade. */
+.menu-screen{display:block;padding:0;overflow:hidden;background:#101820;isolation:isolate;}
+.menu-art,.menu-shade{position:absolute;inset:0;pointer-events:none;}
+.menu-art{background-size:contain;background-position:center;background-repeat:no-repeat;transform:none;transition:opacity 1.5s ease;}
+.menu-art.visible{transform:none;}
+.menu-shade,.menu-screen[data-wallpaper="linear"] .menu-shade{z-index:0;background:linear-gradient(90deg,#0e171ff5 0%,#0e171fe8 19%,#0e171fb5 32%,#0e171f42 48%,#0e171f00 70%);}
+.menu-scroll{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:clamp(18px,4vh,48px) clamp(22px,6vw,110px);scroll-padding-block:18px;}
+.menu-inner{position:relative;flex:none;width:min(100%,350px);max-width:none;margin-block:auto;}
+.menu-inner h1{font-size:inherit;line-height:1;margin:14px 0 16px;}
+.menu-inner h1 img{display:block;width:100%;max-width:345px;height:auto;}
+.menu-inner>p{font-size:15px;line-height:1.4;}
+.menu-actions{width:100%;max-width:none;gap:0;margin:22px 0 12px;}
+.menu-actions button{font-size:clamp(15px,1.6vw,19px);padding:10px 4px;min-height:42px;line-height:1.25;}
+.menu-actions button:hover{padding-left:12px;}
+.menu-secondary{margin-top:10px;gap:14px;}
+.menu-secondary button{padding:7px 4px;}
+.menu-inner #menuNote{line-height:1.4;}
+.menu-version{margin-top:15px;}
+@media(max-height:650px){.menu-scroll{padding-block:16px;}.menu-inner h1{margin:8px 0 10px;}.menu-inner h1 img{max-width:275px;}.menu-actions{margin:12px 0 6px;}.menu-actions button{padding-block:7px;min-height:34px;font-size:16px;}.menu-secondary{margin-top:4px;}.menu-secondary button{padding-block:5px;}.menu-version{margin-top:8px;}}
+@media(max-width:650px){.menu-scroll{padding-inline:clamp(16px,5vw,32px);}.menu-inner{width:min(100%,300px);}.menu-shade,.menu-screen[data-wallpaper="linear"] .menu-shade{background:linear-gradient(90deg,#0e171ff2,#0e171fc9 55%,#0e171f70);}}
+@media(prefers-reduced-motion:reduce){.menu-art,.menu-art.visible{transition:none!important;transform:none!important;}}
